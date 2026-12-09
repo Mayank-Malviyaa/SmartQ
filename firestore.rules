@@ -7,12 +7,16 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    function userDocExists() {
+      return isSignedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
     function getUserData() {
       return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
     }
 
     function isActiveUser() {
-      return isSignedIn() && getUserData().isActive != false;
+      return userDocExists() && getUserData().isActive != false;
     }
 
     function isAdmin() {
@@ -33,13 +37,13 @@ service cloud.firestore {
       allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin() || isStaff());
 
       allow create: if isSignedIn() && (
-        isAdmin() ||
         (
           request.auth.uid == userId &&
           request.resource.data.role == 'student' &&
           request.resource.data.uid == request.auth.uid &&
           request.resource.data.isActive == true
-        )
+        ) ||
+        isAdmin()
       );
 
       allow update: if isSignedIn() && (
