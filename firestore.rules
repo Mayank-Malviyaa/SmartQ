@@ -1,0 +1,137 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isActiveUser() {
+      return isSignedIn() && getUserData().isActive != false;
+    }
+
+    function isAdmin() {
+      return isActiveUser() && getUserData().role == 'admin';
+    }
+
+    function isStaff() {
+      return isActiveUser() && getUserData().role == 'staff';
+    }
+
+    function isStaffForCounter(counterId) {
+      return isStaff() && getUserData().assignedCounterId == counterId;
+    }
+
+    // Users collection: students can only create their own student profile;
+    // nobody can escalate their own role.
+    match /users/{userId} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin() || isStaff());
+
+      allow create: if isSignedIn() && (
+        isAdmin() ||
+        (
+          request.auth.uid == userId &&
+          request.resource.data.role == 'student' &&
+          request.resource.data.uid == request.auth.uid &&
+          request.resource.data.isActive == true
+        )
+      );
+
+      allow update: if isSignedIn() && (
+        isAdmin() ||
+        (
+          request.auth.uid == userId &&
+          request.resource.data.role == resource.data.role &&
+          request.resource.data.isActive == resource.data.isActive &&
+          request.resource.data.uid == resource.data.uid
+        )
+      );
+
+      allow delete: if isAdmin();
+    }
+
+    // Roll number uniqueness registry
+    match /rollNumbers/{rollNumber} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+        && !exists(/databases/$(database)/documents/rollNumbers/$(rollNumber))
+        && request.resource.data.uid == request.auth.uid;
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    // Departments: readable by signed-in users, managed only by Admin
+    match /departments/{departmentId} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Counters: readable by signed-in users, managed only by Admin
+    match /counters/{counterId} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Queues: readable by signed-in users;
+    // Students/Staff can increment token counters via transactions when joining/serving;
+    // Admin can manage queue status and resets.
+    match /queues/{queueId} {
+      allow read: if isSignedIn();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin()
+        || isStaffForCounter(resource.data.counterId)
+        || (
+          isActiveUser() &&
+          request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['lastTokenNumber', 'updatedAt'])
+        );
+    }
+
+    // Tokens:
+    // - Students can read tokens (for live queue display), create their own waiting token,
+    //   and cancel their own waiting token.
+    // - Staff can update tokens for their assigned counter.
+    // - Admin has full access.
+    match /tokens/{tokenId} {
+      allow read: if isSignedIn();
+
+      allow create: if isActiveUser()
+        && request.resource.data.studentId == request.auth.uid
+        && request.resource.data.status == 'waiting';
+
+      allow update: if isAdmin()
+        || isStaffForCounter(resource.data.counterId)
+        || (
+          isActiveUser() &&
+          resource.data.studentId == request.auth.uid &&
+          resource.data.status == 'waiting' &&
+          request.resource.data.status == 'cancelled' &&
+          request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['status', 'cancelledAt'])
+        );
+
+      allow delete: if isAdmin();
+    }
+
+    // Notifications: users can read/update (mark read) their own;
+    // staff/admin/system actions can create notifications.
+    match /notifications/{notificationId} {
+      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isActiveUser();
+      allow update: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow delete: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+    }
+
+    // Daily statistics: readable by staff & admin; updated during queue operations
+    match /dailyStatistics/{dateKey} {
+      allow read: if isAdmin() || isStaff();
+      allow create, update: if isActiveUser();
+      allow delete: if isAdmin();
+    }
+  }
+}

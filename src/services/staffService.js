@@ -1,0 +1,316 @@
+import {
+  collection,
+  doc,
+  increment,
+  onSnapshot,
+  query,
+  runTransaction,
+  serverTimestamp,
+  where,
+} from 'firebase/firestore'
+import { db, isFirebaseConfigured } from '../firebase/config'
+import { COLLECTIONS } from '../firebase/collections'
+import { getTodayDateKey } from '../utils/dateUtils'
+
+function ensureDb() {
+  if (!isFirebaseConfigured || !db) {
+    throw new Error('Firebase is not configured yet.')
+  }
+}
+
+export function subscribeToCounterQueuesToday(counterId, onUpdate, onError) {
+  if (!db || !counterId) {
+    onUpdate([])
+    return () => {}
+  }
+  const today = getTodayDateKey()
+  const q = query(
+    collection(db, COLLECTIONS.QUEUES),
+    where('counterId', '==', counterId),
+    where('dateKey', '==', today)
+  )
+  return onSnapshot(
+    q,
+    (snap) => {
+      onUpdate(snap.docs.map((d) => ({ id: d.id, ...d.data() })))
+    },
+    onError
+  )
+}
+
+export function subscribeToCounterTokensToday(counterId, onUpdate, onError) {
+  if (!db || !counterId) {
+    onUpdate([])
+    return () => {}
+  }
+  const today = getTodayDateKey()
+  const q = query(
+    collection(db, COLLECTIONS.TOKENS),
+    where('counterId', '==', counterId),
+    where('dateKey', '==', today)
+  )
+  return onSnapshot(
+    q,
+    (snap) => {
+      const items = snap.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (a.sequenceNumber || 0) - (b.sequenceNumber || 0))
+      onUpdate(items)
+    },
+    onError
+  )
+}
+
+/**
+ * Atomically calls the next waiting token (first-come-first-served).
+ */
+export async function callNextTokenTransaction({
+  queueId,
+  nextTokenId,
+  upcomingToken = null,
+}) {
+  ensureDb()
+  if (!nextTokenId) {
+    throw new Error('There are no waiting tokens in the queue.')
+  }
+
+  return runTransaction(db, async (tx) => {
+    const queueRef = doc(db, COLLECTIONS.QUEUES, queueId)
+    const tokenRef = doc(db, COLLECTIONS.TOKENS, nextTokenId)
+
+    const [queueSnap, tokenSnap] = await Promise.all([
+      tx.get(queueRef),
+      tx.get(tokenRef),
+    ])
+
+    if (!queueSnap.exists()) throw new Error('Queue not found.')
+    if (!tokenSnap.exists()) throw new Error('Token not found.')
+
+    const queue = queueSnap.data()
+    const token = tokenSnap.data()
+
+    if (queue.currentTokenId) {
+      throw new Error(
+        'Please mark the current token as Completed or Skipped before calling the next student.'
+      )
+    }
+
+    if (token.status !== 'waiting') {
+      throw new Error(
+        `Token ${token.tokenNumber} is no longer waiting (status: ${token.status}).`
+      )
+    }
+
+    tx.update(tokenRef, {
+      status: 'serving',
+      calledAt: serverTimestamp(),
+    })
+
+    tx.update(queueRef, {
+      currentTokenId: nextTokenId,
+      currentTokenNumber: token.tokenNumber,
+      updatedAt: serverTimestamp(),
+    })
+
+    // Notify called student
+    const notifRef = doc(collection(db, COLLECTIONS.NOTIFICATIONS))
+    tx.set(notifRef, {
+      userId: token.studentId,
+      tokenId: nextTokenId,
+      title: `Token ${token.tokenNumber} Called!`,
+      message: `Please proceed to ${token.counterName} (${token.departmentName}) for ${token.serviceName}.`,
+      type: 'called',
+      isRead: false,
+      createdAt: serverTimestamp(),
+    })
+
+    // Notify next-in-line student that their turn is approaching
+    if (upcomingToken && upcomingToken.studentId) {
+      const soonNotifRef = doc(collection(db, COLLECTIONS.NOTIFICATIONS))
+      tx.set(soonNotifRef, {
+        userId: upcomingToken.studentId,
+        tokenId: upcomingToken.id,
+        title: `Get Ready — Token ${upcomingToken.tokenNumber}`,
+        message: `You are next in line at ${upcomingToken.counterName}. Please be ready near the counter.`,
+        type: 'approaching',
+        isRead: false,
+        createdAt: serverTimestamp(),
+      })
+    }
+
+    return token
+  })
+}
+
+/**
+ * Atomically marks the currently serving token as completed.
+ */
+export async function completeTokenTransaction({ queueId, tokenId }) {
+  ensureDb()
+  const today = getTodayDateKey()
+
+  return runTransaction(db, async (tx) => {
+    const queueRef = doc(db, COLLECTIONS.QUEUES, queueId)
+    const tokenRef = doc(db, COLLECTIONS.TOKENS, tokenId)
+    const statsRef = doc(db, COLLECTIONS.DAILY_STATISTICS, today)
+
+    const [queueSnap, tokenSnap] = await Promise.all([
+      tx.get(queueRef),
+      tx.get(tokenRef),
+    ])
+
+    if (!tokenSnap.exists()) throw new Error('Token not found.')
+    const token = tokenSnap.data()
+    if (token.status !== 'serving') {
+      throw new Error('Only a currently serving token can be marked completed.')
+    }
+
+    tx.update(tokenRef, {
+      status: 'completed',
+      completedAt: serverTimestamp(),
+    })
+
+    if (queueSnap.exists() && queueSnap.data().currentTokenId === tokenId) {
+      tx.update(queueRef, {
+        currentTokenId: null,
+        currentTokenNumber: null,
+        updatedAt: serverTimestamp(),
+      })
+    }
+
+    tx.set(
+      statsRef,
+      {
+        dateKey: today,
+        completedTokens: increment(1),
+        updatedAt: serverTimestamp(),
+      },
+      { merge: true }
+    )
+
+    const notifRef = doc(collection(db, COLLECTIONS.NOTIFICATIONS))
+    tx.set(notifRef, {
+      userId: token.studentId,
+      tokenId,
+      title: `Verification Completed (${token.tokenNumber})`,
+      message: `Your ${token.serviceName} at ${token.counterName} has been completed.`,
+      type: 'completed',
+      isRead: false,
+      createdAt: serverTimestamp(),
+    })
+  })
+}
+
+/**
+ * Atomically marks the currently serving token as skipped.
+ */
+export async function skipTokenTransaction({ queueId, tokenId }) {
+  ensureDb()
+  const today = getTodayDateKey()
+
+  return runTransaction(db, async (tx) => {
+    const queueRef = doc(db, COLLECTIONS.QUEUES, queueId)
+    const tokenRef = doc(db, COLLECTIONS.TOKENS, tokenId)
+    const statsRef = doc(db, COLLECTIONS.DAILY_STATISTICS, today)
+
+    const [queueSnap, tokenSnap] = await Promise.all([
+      tx.get(queueRef),
+      tx.get(tokenRef),
+    ])
+
+    if (!tokenSnap.exists()) throw new Error('Token not found.')
+    const token = tokenSnap.data()
+    if (token.status !== 'serving') {
+      throw new Error('Only a currently serving token can be skipped.')
+    }
+
+    tx.update(tokenRef, {
+      status: 'skipped',
+      skippedAt: serverTimestamp(),
+    })
+
+    if (queueSnap.exists() && queueSnap.data().currentTokenId === tokenId) {
+      tx.update(queueRef, {
+        currentTokenId: null,
+        currentTokenNumber: null,
+        updatedAt: serverTimestamp(),
+      })
+    }
+
+    tx.set(
+      statsRef,
+      {
+        dateKey: today,
+        skippedTokens: increment(1),
+        updatedAt: serverTimestamp(),
+      },
+      { merge: true }
+    )
+
+    const notifRef = doc(collection(db, COLLECTIONS.NOTIFICATIONS))
+    tx.set(notifRef, {
+      userId: token.studentId,
+      tokenId,
+      title: `Token ${token.tokenNumber} Skipped`,
+      message: `You were not present when called at ${token.counterName}. Please contact staff to be recalled.`,
+      type: 'skipped',
+      isRead: false,
+      createdAt: serverTimestamp(),
+    })
+  })
+}
+
+/**
+ * Recalls a skipped student (or re-alerts the currently serving student).
+ */
+export async function recallStudentTransaction({ queueId, tokenId }) {
+  ensureDb()
+
+  return runTransaction(db, async (tx) => {
+    const queueRef = doc(db, COLLECTIONS.QUEUES, queueId)
+    const tokenRef = doc(db, COLLECTIONS.TOKENS, tokenId)
+
+    const [queueSnap, tokenSnap] = await Promise.all([
+      tx.get(queueRef),
+      tx.get(tokenRef),
+    ])
+
+    if (!queueSnap.exists()) throw new Error('Queue not found.')
+    if (!tokenSnap.exists()) throw new Error('Token not found.')
+
+    const queue = queueSnap.data()
+    const token = tokenSnap.data()
+
+    if (token.status === 'skipped') {
+      if (queue.currentTokenId) {
+        throw new Error(
+          'Finish or skip the currently serving token before recalling a skipped student.'
+        )
+      }
+      tx.update(tokenRef, {
+        status: 'serving',
+        calledAt: serverTimestamp(),
+      })
+      tx.update(queueRef, {
+        currentTokenId: tokenId,
+        currentTokenNumber: token.tokenNumber,
+        updatedAt: serverTimestamp(),
+      })
+    } else if (token.status !== 'serving') {
+      throw new Error('Only serving or skipped tokens can be recalled.')
+    }
+
+    const notifRef = doc(collection(db, COLLECTIONS.NOTIFICATIONS))
+    tx.set(notifRef, {
+      userId: token.studentId,
+      tokenId,
+      title: `Recall: Token ${token.tokenNumber}`,
+      message: `You are being recalled to ${token.counterName} immediately.`,
+      type: 'called',
+      isRead: false,
+      createdAt: serverTimestamp(),
+    })
+
+    return token
+  })
+}

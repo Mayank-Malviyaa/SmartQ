@@ -1,0 +1,11 @@
+// Centralized Firestore collection names
+export const COLLECTIONS = {
+  USERS: 'users',
+  ROLL_NUMBERS: 'rollNumbers',
+  DEPARTMENTS: 'departments',
+  COUNTERS: 'counters',
+  QUEUES: 'queues',
+  TOKENS: 'tokens',
+  NOTIFICATIONS: 'notifications',
+  DAILY_STATISTICS: 'dailyStatistics',
+}
