@@ -26,12 +26,12 @@ export default function Input({
         )}
         <input
           id={id}
-          className={`w-full rounded-xl border bg-white py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:outline-none focus:ring-2 ${
+          className={`w-full rounded-xl border bg-white py-2.5 text-sm text-[#0F172A] placeholder:text-[#64748B]/70 transition-colors focus:outline-none focus-visible:ring-2 ${
             Icon ? 'pl-10' : 'pl-3.5'
           } ${rightElement ? 'pr-10' : 'pr-3.5'} ${
             error
-              ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-200'
-              : 'border-slate-300 focus:border-blue-600 focus:ring-blue-100'
+              ? 'border-rose-400 focus:border-rose-500 focus-visible:ring-rose-200'
+              : 'border-slate-300 focus:border-[#2563EB] focus-visible:ring-[#2563EB]/20'
           } ${className}`}
           {...props}
         />

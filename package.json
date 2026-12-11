@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "daisyui": "^5.8.3",
     "firebase": "^13.4.0",
     "html5-qrcode": "^2.3.9",
     "lucide-react": "^1.89.0",

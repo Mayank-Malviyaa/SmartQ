@@ -20,9 +20,9 @@ const FEATURES = [
 
 export default function AuthLayout({ title, subtitle, children }) {
   return (
-    <div className="min-h-screen flex bg-slate-50">
+    <div className="min-h-screen flex bg-[#F8FAFC]">
       {/* Left Brand Panel (Desktop) */}
-      <div className="hidden lg:flex lg:w-5/12 xl:w-1/2 bg-gradient-to-br from-blue-950 via-blue-900 to-sky-900 text-white p-12 flex-col justify-between relative overflow-hidden">
+      <div className="hidden lg:flex lg:w-5/12 xl:w-1/2 bg-gradient-to-br from-[#101F46] via-[#152B62] to-[#1E40AF] text-white p-12 flex-col justify-between relative overflow-hidden">
         <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-sky-400/10 blur-2xl" />
         <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-blue-400/10 blur-2xl" />
 
@@ -82,14 +82,14 @@ export default function AuthLayout({ title, subtitle, children }) {
         <div className="w-full max-w-md mx-auto">
           {/* Mobile Brand Header */}
           <div className="flex items-center gap-2.5 mb-8 lg:hidden">
-            <div className="w-9 h-9 rounded-xl bg-blue-900 text-white flex items-center justify-center font-bold text-sm">
+            <div className="w-9 h-9 rounded-xl bg-[#101F46] text-white flex items-center justify-center font-bold text-sm">
               SQ
             </div>
             <div>
-              <span className="text-lg font-bold text-slate-900 block leading-none">
+              <span className="text-lg font-bold text-[#0F172A] block leading-none">
                 SmartQ Campus
               </span>
-              <span className="text-xs text-slate-500">
+              <span className="text-xs text-[#64748B]">
                 Digital Queue System
               </span>
             </div>
@@ -97,9 +97,9 @@ export default function AuthLayout({ title, subtitle, children }) {
 
           <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-7 sm:p-8">
             <div className="mb-6">
-              <h2 className="text-2xl font-bold text-slate-900">{title}</h2>
+              <h2 className="text-2xl font-bold text-[#101F46]">{title}</h2>
               {subtitle && (
-                <p className="mt-1.5 text-sm text-slate-500">{subtitle}</p>
+                <p className="mt-1.5 text-sm text-[#64748B]">{subtitle}</p>
               )}
             </div>
             {children}

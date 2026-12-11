@@ -24,6 +24,10 @@ import {
   Users,
   ShieldCheck,
   Mail,
+  GraduationCap,
+  HeartPulse,
+  Landmark,
+  Briefcase,
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { subscribeToCampusSettings } from '../services/queueService'
@@ -145,6 +149,29 @@ const BENEFITS = [
   'Real-time information accessible from any desktop or mobile browser',
 ]
 
+const SOLUTIONS = [
+  {
+    icon: GraduationCap,
+    title: 'Colleges & Universities',
+    desc: 'Streamline exam forms, scholarships, bonafide certificates, and registrar desks.',
+  },
+  {
+    icon: HeartPulse,
+    title: 'Hospitals & Clinics',
+    desc: 'Organize OPD check-ins, lab sample counters, and priority patient routing.',
+  },
+  {
+    icon: Landmark,
+    title: 'Banks & Financial Desks',
+    desc: 'Manage teller queues, KYC verification, and loan consultation counters.',
+  },
+  {
+    icon: Briefcase,
+    title: 'Service Organizations',
+    desc: 'Any multi-counter office needing QR check-in, live tracking, and audit logs.',
+  },
+]
+
 export default function LandingPage() {
   const { currentUser, role } = useAuth()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -194,14 +221,14 @@ export default function LandingPage() {
       <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <a href="#home" className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-blue-950 text-white flex items-center justify-center font-bold text-sm shadow-xs">
+            <div className="w-9 h-9 rounded-xl bg-[#101F46] text-white flex items-center justify-center font-bold text-sm shadow-xs">
               SQ
             </div>
             <div>
-              <span className="font-extrabold text-lg text-blue-950 tracking-tight block leading-none">
+              <span className="font-extrabold text-lg text-[#101F46] tracking-tight block leading-none">
                 SmartQ Campus
               </span>
-              <span className="text-[10px] font-medium text-slate-500">
+              <span className="text-[10px] font-medium text-[#64748B]">
                 Less Waiting. More Doing.
               </span>
             </div>
@@ -554,7 +581,7 @@ export default function LandingPage() {
       </section>
 
       {/* 7. Why Choose SmartQ */}
-      <section className="py-20 bg-blue-950 text-white">
+      <section className="py-20 bg-[#101F46] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5">
             <span className="text-xs font-bold uppercase tracking-wider text-sky-300">
@@ -578,6 +605,41 @@ export default function LandingPage() {
                 <span className="text-sm text-sky-50 leading-relaxed">
                   {benefit}
                 </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7B. Multi-Sector Solutions */}
+      <section className="py-20 bg-[#F8FAFC] border-t border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl mx-auto text-center">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
+              Scalable SaaS Architecture
+            </span>
+            <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[#101F46]">
+              Solutions Beyond Campus
+            </h2>
+            <p className="mt-3 text-sm text-[#64748B]">
+              Built first for colleges, and designed to adapt cleanly to any
+              high-footfall service environment.
+            </p>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {SOLUTIONS.map(({ icon: Icon, title, desc }) => (
+              <div
+                key={title}
+                className="rounded-2xl bg-white border border-slate-200/90 p-6 shadow-2xs hover:border-[#2563EB]/40 transition-colors"
+              >
+                <div className="w-11 h-11 rounded-xl bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center mb-4">
+                  <Icon className="w-5 h-5" />
+                </div>
+                <h3 className="text-base font-bold text-[#0F172A]">{title}</h3>
+                <p className="mt-2 text-xs text-[#64748B] leading-relaxed">
+                  {desc}
+                </p>
               </div>
             ))}
           </div>
@@ -701,7 +763,7 @@ export default function LandingPage() {
       </section>
 
       {/* 10. Footer */}
-      <footer className="bg-blue-950 text-sky-100/80 py-12 border-t border-blue-900">
+      <footer className="bg-[#101F46] text-blue-100/80 py-12 border-t border-blue-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           <div>
             <div className="flex items-center gap-2.5 text-white">

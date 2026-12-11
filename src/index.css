@@ -1,4 +1,55 @@
 @import "tailwindcss";
+@plugin "daisyui";
+
+@plugin "daisyui/theme" {
+  name: "smartq";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+
+  --color-base-100: #ffffff;
+  --color-base-200: #f8fafc;
+  --color-base-300: #e2e8f0;
+  --color-base-content: #0f172a;
+
+  --color-primary: #2563eb;
+  --color-primary-content: #ffffff;
+
+  --color-secondary: #101f46;
+  --color-secondary-content: #ffffff;
+
+  --color-accent: #eff6ff;
+  --color-accent-content: #101f46;
+
+  --color-neutral: #101f46;
+  --color-neutral-content: #f8fafc;
+
+  --color-info: #2563eb;
+  --color-info-content: #ffffff;
+
+  --color-success: #059669;
+  --color-success-content: #ffffff;
+
+  --color-warning: #d97706;
+  --color-warning-content: #ffffff;
+
+  --color-error: #e11d48;
+  --color-error-content: #ffffff;
+
+  --radius-selector: 0.75rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1rem;
+}
+
+:root {
+  --sq-navy: #101f46;
+  --sq-royal: #2563eb;
+  --sq-light: #eff6ff;
+  --sq-white: #ffffff;
+  --sq-bg: #f8fafc;
+  --sq-text: #0f172a;
+  --sq-muted: #64748b;
+}
 
 @layer base {
   html {
@@ -7,8 +58,8 @@
 
   body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background-color: #f8fafc;
-    color: #0f172a;
+    background-color: var(--sq-bg);
+    color: var(--sq-text);
   }
 
   h1, h2, h3, h4, h5, h6 {

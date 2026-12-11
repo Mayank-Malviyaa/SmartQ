@@ -15,17 +15,17 @@ function SidebarContent({
   onLogout,
 }) {
   return (
-    <div className="flex flex-col h-full bg-blue-950 text-white">
+    <div className="flex flex-col h-full bg-[#101F46] text-white">
       <div className="flex items-center justify-between px-5 h-16 border-b border-white/10">
         <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center font-bold text-sm text-sky-200">
+          <div className="w-9 h-9 rounded-xl bg-[#2563EB]/25 border border-blue-400/35 flex items-center justify-center font-bold text-sm text-[#EFF6FF]">
             SQ
           </div>
           <div>
             <span className="font-bold text-base tracking-tight block leading-none">
               SmartQ Campus
             </span>
-            <span className="text-[11px] text-sky-300/80 capitalize">
+            <span className="text-[11px] text-blue-200/80 capitalize">
               {role} Portal
             </span>
           </div>
@@ -51,8 +51,8 @@ function SidebarContent({
               className={({ isActive }) =>
                 `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                   isActive
-                    ? 'bg-sky-500/20 text-white border border-sky-400/30'
-                    : 'text-sky-100/75 hover:bg-white/10 hover:text-white'
+                    ? 'bg-[#2563EB] text-white shadow-xs'
+                    : 'text-blue-100/80 hover:bg-white/10 hover:text-white'
                 }`
               }
             >
@@ -110,7 +110,7 @@ export default function DashboardLayout({
   const role = userProfile?.role || 'student'
 
   return (
-    <div className="min-h-screen flex bg-slate-50">
+    <div className="min-h-screen flex bg-[#F8FAFC]">
       <aside className="hidden lg:block w-64 shrink-0">
         <div className="sticky top-0 h-screen">
           <SidebarContent
@@ -154,7 +154,7 @@ export default function DashboardLayout({
             >
               <Menu className="w-5 h-5" />
             </button>
-            <h1 className="text-lg sm:text-xl font-bold text-slate-900 truncate">
+            <h1 className="text-lg sm:text-xl font-bold text-[#101F46] truncate">
               {title}
             </h1>
           </div>

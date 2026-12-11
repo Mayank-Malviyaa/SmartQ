@@ -1,8 +1,17 @@
 import { useMemo, useState } from 'react'
-import { Download, Calendar } from 'lucide-react'
-import { Badge, Button, Card } from '../../components/ui'
+import { Download } from 'lucide-react'
+import {
+  Badge,
+  Button,
+  Card,
+  DataTable,
+  PageHeader,
+  Pagination,
+} from '../../components/ui'
 import { exportToCsv } from '../../utils/csvExport'
 import { formatDateTime } from '../../utils/dateUtils'
+
+const PAGE_SIZE = 15
 
 function getTokenDate(token) {
   if (!token?.createdAt) return null
@@ -13,6 +22,7 @@ function getTokenDate(token) {
 
 export default function AdminReports({ tokens = [] }) {
   const [period, setPeriod] = useState('daily') // 'daily' | 'weekly' | 'monthly'
+  const [page, setPage] = useState(1)
 
   const filteredTokens = useMemo(() => {
     const now = new Date()
@@ -85,29 +95,38 @@ export default function AdminReports({ tokens = [] }) {
     exportToCsv(`smartq-report-${period}.csv`, headers, rows)
   }
 
+  const totalPages = Math.max(1, Math.ceil(filteredTokens.length / PAGE_SIZE))
+  const safePage = Math.min(page, totalPages)
+  const pagedTokens = filteredTokens.slice(
+    (safePage - 1) * PAGE_SIZE,
+    safePage * PAGE_SIZE
+  )
+
+  const columns = [
+    { key: 'token', label: 'Token' },
+    { key: 'student', label: 'Student' },
+    { key: 'dept', label: 'Department' },
+    { key: 'service', label: 'Service' },
+    { key: 'issued', label: 'Issued' },
+    { key: 'status', label: 'Status' },
+  ]
+
   return (
     <div className="space-y-6">
-      <Card>
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <Calendar className="w-5 h-5 text-blue-900" />
-            <div>
-              <h3 className="text-base font-bold text-slate-900">
-                Verification Reports
-              </h3>
-              <p className="text-xs text-slate-500">
-                Filter by Daily, Weekly, or Monthly activity and export to CSV
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
+      <PageHeader
+        title="Verification Reports"
+        subtitle="Filter by Daily, Weekly, or Monthly activity and export to CSV"
+        actions={
+          <>
             {['daily', 'weekly', 'monthly'].map((p) => (
               <Button
                 key={p}
                 size="sm"
                 variant={period === p ? 'primary' : 'outline'}
-                onClick={() => setPeriod(p)}
+                onClick={() => {
+                  setPeriod(p)
+                  setPage(1)
+                }}
                 className="capitalize"
               >
                 {p}
@@ -122,25 +141,25 @@ export default function AdminReports({ tokens = [] }) {
               <Download className="w-4 h-4" />
               Export CSV
             </Button>
-          </div>
-        </div>
-      </Card>
+          </>
+        }
+      />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <Card>
-          <p className="text-xs text-slate-500 font-medium">Total Tokens</p>
-          <p className="text-2xl font-extrabold text-slate-900 mt-1">
+          <p className="text-xs text-[#64748B] font-medium">Total Tokens</p>
+          <p className="text-2xl font-extrabold text-[#0F172A] mt-1">
             {filteredTokens.length}
           </p>
         </Card>
         <Card>
-          <p className="text-xs text-slate-500 font-medium">Completed Tokens</p>
+          <p className="text-xs text-[#64748B] font-medium">Completed Tokens</p>
           <p className="text-2xl font-extrabold text-emerald-600 mt-1">
             {completed.length}
           </p>
         </Card>
         <Card>
-          <p className="text-xs text-slate-500 font-medium">
+          <p className="text-xs text-[#64748B] font-medium">
             Skipped / Cancelled
           </p>
           <p className="text-2xl font-extrabold text-orange-600 mt-1">
@@ -148,68 +167,50 @@ export default function AdminReports({ tokens = [] }) {
           </p>
         </Card>
         <Card>
-          <p className="text-xs text-slate-500 font-medium">
+          <p className="text-xs text-[#64748B] font-medium">
             Average Waiting Time
           </p>
-          <p className="text-2xl font-extrabold text-blue-900 mt-1">
+          <p className="text-2xl font-extrabold text-[#2563EB] mt-1">
             {avgWaitMinutes}
           </p>
         </Card>
       </div>
 
       <Card padding={false}>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead>
-              <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
-                <th className="py-3 px-4 font-semibold">Token</th>
-                <th className="py-3 px-4 font-semibold">Student</th>
-                <th className="py-3 px-4 font-semibold">Department</th>
-                <th className="py-3 px-4 font-semibold">Service</th>
-                <th className="py-3 px-4 font-semibold">Issued</th>
-                <th className="py-3 px-4 font-semibold">Status</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {filteredTokens.length === 0 ? (
-                <tr>
-                  <td
-                    colSpan={6}
-                    className="py-8 text-center text-sm text-slate-500"
-                  >
-                    No tokens recorded in this period.
-                  </td>
-                </tr>
-              ) : (
-                filteredTokens.slice(0, 50).map((t) => (
-                  <tr key={t.id} className="hover:bg-slate-50/80">
-                    <td className="py-3 px-4 font-bold text-blue-950">
-                      {t.tokenNumber}
-                    </td>
-                    <td className="py-3 px-4">
-                      <span className="font-medium text-slate-900">
-                        {t.studentName}
-                      </span>
-                      <span className="block text-xs text-slate-500">
-                        {t.studentRollNumber}
-                      </span>
-                    </td>
-                    <td className="py-3 px-4 text-slate-600">
-                      {t.departmentName}
-                    </td>
-                    <td className="py-3 px-4 text-slate-600">{t.serviceName}</td>
-                    <td className="py-3 px-4 text-xs text-slate-500">
-                      {formatDateTime(t.createdAt)}
-                    </td>
-                    <td className="py-3 px-4">
-                      <Badge status={t.status} />
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
+        <DataTable
+          columns={columns}
+          data={pagedTokens}
+          emptyMessage="No tokens recorded in this period."
+          renderRow={(t) => (
+            <tr key={t.id} className="hover:bg-[#F8FAFC]">
+              <td className="py-3 px-4 font-bold text-[#101F46]">
+                {t.tokenNumber}
+              </td>
+              <td className="py-3 px-4">
+                <span className="font-medium text-[#0F172A]">
+                  {t.studentName}
+                </span>
+                <span className="block text-xs text-[#64748B]">
+                  {t.studentRollNumber}
+                </span>
+              </td>
+              <td className="py-3 px-4 text-[#64748B]">{t.departmentName}</td>
+              <td className="py-3 px-4 text-[#64748B]">{t.serviceName}</td>
+              <td className="py-3 px-4 text-xs text-[#64748B]">
+                {formatDateTime(t.createdAt)}
+              </td>
+              <td className="py-3 px-4">
+                <Badge status={t.status} />
+              </td>
+            </tr>
+          )}
+        />
+        <Pagination
+          currentPage={safePage}
+          totalPages={totalPages}
+          totalItems={filteredTokens.length}
+          onPageChange={setPage}
+        />
       </Card>
     </div>
   )

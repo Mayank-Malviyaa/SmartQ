@@ -11,7 +11,15 @@ import {
   Hash,
 } from 'lucide-react'
 import DashboardLayout from '../../layouts/DashboardLayout'
-import { Alert, Badge, Button, Card, ConfirmModal, EmptyState } from '../../components/ui'
+import {
+  Alert,
+  Badge,
+  Button,
+  Card,
+  ConfirmModal,
+  DataTable,
+  EmptyState,
+} from '../../components/ui'
 import ActiveTokenCard from '../../components/student/ActiveTokenCard'
 import JoinQueueModal from '../../components/student/JoinQueueModal'
 import LiveQueueBoard from '../../components/student/LiveQueueBoard'
@@ -43,41 +51,39 @@ function StudentHistoryTable({ tokens }) {
     )
   }
 
+  const columns = [
+    { key: 'token', label: 'Token' },
+    { key: 'service', label: 'Service' },
+    { key: 'dept', label: 'Department' },
+    { key: 'counter', label: 'Counter' },
+    { key: 'issued', label: 'Issued' },
+    { key: 'status', label: 'Status' },
+  ]
+
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-left text-sm">
-        <thead>
-          <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
-            <th className="py-3 px-4 font-semibold">Token</th>
-            <th className="py-3 px-4 font-semibold">Service</th>
-            <th className="py-3 px-4 font-semibold">Department</th>
-            <th className="py-3 px-4 font-semibold">Counter</th>
-            <th className="py-3 px-4 font-semibold">Issued</th>
-            <th className="py-3 px-4 font-semibold">Status</th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-slate-100">
-          {tokens.map((t) => (
-            <tr key={t.id} className="hover:bg-slate-50/80">
-              <td className="py-3 px-4 font-bold text-blue-950">
-                {t.tokenNumber}
-              </td>
-              <td className="py-3 px-4 text-slate-800 font-medium">
-                {t.serviceName}
-              </td>
-              <td className="py-3 px-4 text-slate-600">{t.departmentName}</td>
-              <td className="py-3 px-4 text-slate-600">{t.counterName}</td>
-              <td className="py-3 px-4 text-slate-500 text-xs">
-                {formatDateTime(t.createdAt)}
-              </td>
-              <td className="py-3 px-4">
-                <Badge status={t.status} />
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <DataTable
+      columns={columns}
+      data={tokens}
+      emptyMessage="No queue records found."
+      renderRow={(t) => (
+        <tr key={t.id} className="hover:bg-[#F8FAFC]">
+          <td className="py-3 px-4 font-bold text-[#101F46]">
+            {t.tokenNumber}
+          </td>
+          <td className="py-3 px-4 text-[#0F172A] font-medium">
+            {t.serviceName}
+          </td>
+          <td className="py-3 px-4 text-[#64748B]">{t.departmentName}</td>
+          <td className="py-3 px-4 text-[#64748B]">{t.counterName}</td>
+          <td className="py-3 px-4 text-[#64748B] text-xs">
+            {formatDateTime(t.createdAt)}
+          </td>
+          <td className="py-3 px-4">
+            <Badge status={t.status} />
+          </td>
+        </tr>
+      )}
+    />
   )
 }
 
