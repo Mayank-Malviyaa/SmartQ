@@ -137,7 +137,7 @@ export default function SmartQAssistant() {
     <div className="fixed bottom-5 right-5 z-40">
       {/* Chat Window */}
       <div
-        className={`mb-3 w-[calc(100vw-2.5rem)] sm:w-96 rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden transition-all duration-200 origin-bottom-right ${
+        className={`mb-3 w-[calc(100vw-2.5rem)] sm:w-96 rounded-2xl bg-white dark:bg-[#0A193F] shadow-2xl border border-slate-200 dark:border-[#1E3A8A]/70 overflow-hidden transition-all duration-200 origin-bottom-right ${
           isOpen
             ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto'
             : 'opacity-0 scale-95 translate-y-3 pointer-events-none hidden'
@@ -180,7 +180,7 @@ export default function SmartQAssistant() {
         </div>
 
         {/* Messages */}
-        <div className="h-80 overflow-y-auto p-4 space-y-3 bg-slate-50/70">
+        <div className="h-80 overflow-y-auto p-4 space-y-3 bg-slate-50/70 dark:bg-[#051238]/70">
           {messages.map((m) => (
             <div
               key={m.id}
@@ -191,13 +191,13 @@ export default function SmartQAssistant() {
               <div
                 className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed shadow-2xs ${
                   m.sender === 'user'
-                    ? 'bg-blue-900 text-white rounded-br-xs'
-                    : 'bg-white text-slate-800 border border-slate-200 rounded-bl-xs'
+                    ? 'bg-gradient-to-r from-[#1346D9] to-[#1A82F5] text-white rounded-br-xs'
+                    : 'bg-white dark:bg-[#0A2875]/70 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-[#1E3A8A]/60 rounded-bl-xs'
                 }`}
               >
                 {m.text}
               </div>
-              <span className="text-[10px] text-slate-400 mt-1 px-1">
+              <span className="text-[10px] text-slate-400 dark:text-blue-200/60 mt-1 px-1">
                 {m.time}
               </span>
             </div>
@@ -205,7 +205,7 @@ export default function SmartQAssistant() {
 
           {typing && (
             <div className="flex items-start">
-              <div className="bg-white border border-slate-200 rounded-2xl rounded-bl-xs px-3.5 py-2.5 text-xs text-slate-500">
+              <div className="bg-white dark:bg-[#0A2875]/70 border border-slate-200 dark:border-[#1E3A8A]/60 rounded-2xl rounded-bl-xs px-3.5 py-2.5 text-xs text-slate-500 dark:text-blue-200">
                 SmartQ Assistant is typing...
               </div>
             </div>
@@ -214,13 +214,13 @@ export default function SmartQAssistant() {
         </div>
 
         {/* Suggested Questions */}
-        <div className="px-3 py-2 bg-white border-t border-slate-100 flex gap-1.5 overflow-x-auto">
+        <div className="px-3 py-2 bg-white dark:bg-[#0A193F] border-t border-slate-100 dark:border-[#1E3A8A]/60 flex gap-1.5 overflow-x-auto">
           {suggestions.map((s) => (
             <button
               key={s}
               type="button"
               onClick={() => sendMessage(s)}
-              className="shrink-0 text-[11px] font-medium px-2.5 py-1 rounded-full bg-sky-50 text-blue-900 border border-sky-200 hover:bg-sky-100 transition-colors cursor-pointer"
+              className="shrink-0 text-[11px] font-medium px-2.5 py-1 rounded-full bg-sky-50 dark:bg-[#1346D9]/30 text-blue-900 dark:text-[#6BB3FA] border border-sky-200 dark:border-[#6BB3FA]/30 hover:bg-sky-100 dark:hover:bg-[#1346D9]/50 transition-colors cursor-pointer"
             >
               {s}
             </button>
@@ -233,14 +233,14 @@ export default function SmartQAssistant() {
             e.preventDefault()
             sendMessage()
           }}
-          className="p-3 bg-white border-t border-slate-200 flex items-center gap-2"
+          className="p-3 bg-white dark:bg-[#0A193F] border-t border-slate-200 dark:border-[#1E3A8A]/60 flex items-center gap-2"
         >
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask a question..."
-            className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:border-blue-600 focus:ring-blue-100"
+            className="flex-1 rounded-xl border border-slate-300 dark:border-[#1E3A8A]/70 bg-white dark:bg-[#051238] px-3 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-blue-200/50 focus:outline-none focus:ring-2 focus:border-[#1A82F5] focus:ring-[#1A82F5]/20"
           />
           <button
             type="submit"

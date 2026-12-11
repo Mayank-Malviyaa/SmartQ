@@ -54,7 +54,7 @@ function QrCard({ title, subtitle, targetUrl, filename }) {
 
       <div
         ref={containerRef}
-        className="p-3 rounded-2xl bg-white border border-slate-200 shadow-xs"
+        className="sq-keep-light p-3 rounded-2xl bg-white border border-slate-200 shadow-xs"
       >
         <QRCodeCanvas value={targetUrl} size={180} level="M" />
       </div>

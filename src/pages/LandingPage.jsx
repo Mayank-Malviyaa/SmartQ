@@ -403,7 +403,7 @@ export default function LandingPage() {
               </div>
 
               {/* Sample Student Token Card */}
-              <div className="relative z-10 mt-5 rounded-2xl bg-white text-[#0F172A] p-5 shadow-lg">
+              <div className="sq-keep-light relative z-10 mt-5 rounded-2xl bg-white text-[#0F172A] p-5 shadow-lg">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <div>
                     <span className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">

@@ -54,11 +54,11 @@ export default function NotificationDrawer({ isOpen, onClose }) {
         className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs"
         onClick={onClose}
       />
-      <div className="relative z-10 w-full max-w-md bg-white h-full shadow-2xl flex flex-col border-l border-slate-200">
-        <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+      <div className="relative z-10 w-full max-w-md bg-white dark:bg-[#0A193F] h-full shadow-2xl flex flex-col border-l border-slate-200 dark:border-[#1E3A8A]/70">
+        <div className="px-5 py-4 border-b border-slate-200 dark:border-[#1E3A8A]/60 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Bell className="w-5 h-5 text-blue-900" />
-            <h3 className="font-bold text-slate-900">
+            <Bell className="w-5 h-5 text-blue-900 dark:text-[#6BB3FA]" />
+            <h3 className="font-bold text-slate-900 dark:text-white">
               Notifications {unreadCount > 0 ? `(${unreadCount})` : ''}
             </h3>
           </div>

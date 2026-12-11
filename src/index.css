@@ -195,6 +195,48 @@
     color: #f1f5f9;
   }
 
+  /* Global dark-mode contrast safeguards across all portals */
+  .dark .text-slate-900:not(.sq-keep-light *),
+  .dark .text-slate-800:not(.sq-keep-light *),
+  .dark .text-blue-950:not(.sq-keep-light *),
+  .dark .text-blue-900:not(.sq-keep-light *),
+  .dark .text-\[\#0F172A\]:not(.sq-keep-light *),
+  .dark .text-\[\#051238\]:not(.sq-keep-light *) {
+    color: #f1f5f9;
+  }
+
+  .dark .text-slate-700:not(.sq-keep-light *),
+  .dark .text-slate-600:not(.sq-keep-light *) {
+    color: #cbd5e1;
+  }
+
+  .dark .text-slate-500:not(.sq-keep-light *),
+  .dark .text-slate-400:not(.sq-keep-light *),
+  .dark .text-\[\#64748B\]:not(.sq-keep-light *) {
+    color: #94a3b8;
+  }
+
+  .dark .bg-white:not(.sq-keep-light):not(.sq-keep-light *) {
+    background-color: #0a193f;
+  }
+
+  .dark .bg-slate-50:not(.sq-keep-light):not(.sq-keep-light *),
+  .dark .bg-slate-50\/70:not(.sq-keep-light):not(.sq-keep-light *),
+  .dark .bg-slate-50\/50:not(.sq-keep-light):not(.sq-keep-light *),
+  .dark .bg-\[\#F8FAFC\]:not(.sq-keep-light):not(.sq-keep-light *) {
+    background-color: #0d204d;
+  }
+
+  .dark .border-slate-200:not(.sq-keep-light *),
+  .dark .border-slate-200\/80:not(.sq-keep-light *),
+  .dark .border-slate-100:not(.sq-keep-light *) {
+    border-color: rgba(30, 58, 138, 0.55);
+  }
+
+  .dark .divide-slate-100 > :not(:last-child) {
+    border-color: rgba(30, 58, 138, 0.45);
+  }
+
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
   }

@@ -8,13 +8,13 @@ const VARIANTS = {
   secondary:
     'bg-[#EFF6FF] text-[#0A2875] border border-[#6BB3FA]/45 hover:bg-blue-100/80 focus-visible:ring-[#1A82F5]',
   outline:
-    'bg-white text-[#0F172A] border border-[#E2E8F0] hover:border-[#6BB3FA] hover:bg-[#EFF6FF]/40 focus-visible:ring-[#1A82F5]',
+    'bg-white dark:bg-[#0A193F] text-[#0F172A] dark:text-slate-100 border border-[#E2E8F0] dark:border-[#1E3A8A]/70 hover:border-[#6BB3FA] hover:bg-[#EFF6FF]/40 dark:hover:bg-[#1346D9]/25 focus-visible:ring-[#1A82F5]',
   danger:
     'bg-rose-600 text-white hover:bg-rose-700 focus-visible:ring-rose-500 shadow-xs',
   success:
     'bg-emerald-600 text-white hover:bg-emerald-700 focus-visible:ring-emerald-500 shadow-xs',
   ghost:
-    'text-[#64748B] hover:bg-slate-100 hover:text-[#0F172A] focus-visible:ring-slate-400',
+    'text-[#64748B] dark:text-blue-200/80 hover:bg-slate-100 dark:hover:bg-white/10 hover:text-[#0F172A] dark:hover:text-white focus-visible:ring-slate-400',
 }
 
 const SIZES = {
