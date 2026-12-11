@@ -143,9 +143,9 @@ export default function AdminOverview({
                       {d.count} tokens
                     </span>
                   </div>
-                  <div className="h-2.5 w-full rounded-full bg-slate-100 overflow-hidden">
+                  <div className="h-2.5 w-full rounded-full bg-slate-100 dark:bg-[#051238] overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-blue-800 transition-all duration-300"
+                      className="h-full rounded-full bg-gradient-to-r from-[#1346D9] to-[#1A82F5] transition-all duration-300"
                       style={{
                         width: `${Math.round((d.count / maxDeptCount) * 100)}%`,
                       }}
@@ -162,23 +162,23 @@ export default function AdminOverview({
             Queue Status Summary ({queues.length} Queues)
           </h3>
           <div className="grid grid-cols-3 gap-3 text-center">
-            <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-4">
-              <p className="text-2xl font-extrabold text-emerald-700">
+            <div className="rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-500/35 p-4">
+              <p className="text-2xl font-extrabold text-emerald-700 dark:text-emerald-300">
                 {queues.filter((q) => q.status === 'open').length}
               </p>
-              <p className="text-xs font-semibold text-emerald-800 mt-1">Open</p>
+              <p className="text-xs font-semibold text-emerald-800 dark:text-emerald-200 mt-1">Open</p>
             </div>
-            <div className="rounded-xl bg-amber-50 border border-amber-200 p-4">
-              <p className="text-2xl font-extrabold text-amber-700">
+            <div className="rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-500/35 p-4">
+              <p className="text-2xl font-extrabold text-amber-700 dark:text-amber-300">
                 {queues.filter((q) => q.status === 'paused').length}
               </p>
-              <p className="text-xs font-semibold text-amber-800 mt-1">Paused</p>
+              <p className="text-xs font-semibold text-amber-800 dark:text-amber-200 mt-1">Paused</p>
             </div>
-            <div className="rounded-xl bg-rose-50 border border-rose-200 p-4">
-              <p className="text-2xl font-extrabold text-rose-700">
+            <div className="rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-500/35 p-4">
+              <p className="text-2xl font-extrabold text-rose-700 dark:text-rose-300">
                 {queues.filter((q) => q.status === 'closed').length}
               </p>
-              <p className="text-xs font-semibold text-rose-800 mt-1">Closed</p>
+              <p className="text-xs font-semibold text-rose-800 dark:text-rose-200 mt-1">Closed</p>
             </div>
           </div>
         </Card>

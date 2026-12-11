@@ -62,7 +62,7 @@ export default function ActiveTokenCard({ token, onCancelled }) {
 
   return (
     <>
-      <Card className="border-sky-200 bg-gradient-to-br from-white via-white to-sky-50/40">
+      <Card className="border-sky-200 dark:border-[#1E3A8A]/70 bg-gradient-to-br from-white via-white to-sky-50/40 dark:from-[#0A193F] dark:via-[#0A193F] dark:to-[#0D204D]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200/80">
           <div className="flex items-center gap-3.5">
             <div className="w-12 h-12 rounded-2xl bg-blue-900 text-white flex items-center justify-center shrink-0 shadow-xs">
