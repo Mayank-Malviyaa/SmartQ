@@ -59,18 +59,18 @@ export default function AuthLayout({ title, subtitle, children }) {
             </h1>
           </div>
 
-          {/* Custom 3D Campus Illustration */}
-          <div className="mt-6 max-w-md relative rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-[#051238]/60">
+          {/* Custom 3D Campus Illustration (Full Uncropped Fit) */}
+          <div className="mt-6 max-w-md rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-[#051238]">
             <img
               src="/auth-campus.jpg"
               alt="SmartQ Campus Digital Queue Illustration"
-              className="w-full h-48 object-cover"
+              className="w-full max-h-72 object-contain mx-auto block"
             />
-            <div className="absolute bottom-3 left-3 right-3 rounded-xl bg-[#051238]/75 backdrop-blur-md border border-white/15 px-3.5 py-2 flex items-center justify-between text-xs">
+            <div className="bg-[#0A2875]/80 backdrop-blur-md border-t border-white/15 px-4 py-2.5 flex items-center justify-between text-xs">
               <span className="font-semibold text-white">
                 QR Check-In & Live Queue
               </span>
-              <span className="px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-300/30 font-semibold text-[11px]">
+              <span className="px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-300/30 font-semibold text-[11px]">
                 Real-Time Sync
               </span>
             </div>

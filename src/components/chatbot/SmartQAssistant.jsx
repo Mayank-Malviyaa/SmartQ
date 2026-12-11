@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Bot, MessageCircle, Send, Trash2, X } from 'lucide-react'
+import { Bot, Send, Trash2, X } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import {
   subscribeToCampusSettings,
@@ -253,22 +253,76 @@ export default function SmartQAssistant() {
         </form>
       </div>
 
-      {/* Floating Launcher Button */}
-      <button
-        type="button"
-        onClick={() => setIsOpen((prev) => !prev)}
-        className="ml-auto flex items-center gap-2 px-4 py-3 rounded-full bg-blue-900 text-white shadow-lg hover:bg-blue-800 hover:shadow-xl transition-all duration-150 cursor-pointer"
-        aria-label="Toggle SmartQ Assistant"
-      >
-        {isOpen ? (
-          <X className="w-5 h-5" />
-        ) : (
-          <MessageCircle className="w-5 h-5" />
+      {/* Floating Launcher Button with Animated AI Mascot Character */}
+      <div className="flex flex-col items-end gap-2">
+        {!isOpen && (
+          <div className="sq-animate-float flex items-center gap-2 pointer-events-none select-none">
+            <span className="px-3 py-1 rounded-full bg-white dark:bg-[#0A193F] text-[#051238] dark:text-[#6BB3FA] text-[11px] font-bold shadow-lg border border-[#6BB3FA]/50">
+              Hi! Ask AI
+            </span>
+          </div>
         )}
-        <span className="text-sm font-semibold hidden sm:inline">
-          SmartQ Assistant
-        </span>
-      </button>
+
+        <button
+          type="button"
+          onClick={() => setIsOpen((prev) => !prev)}
+          className="group relative ml-auto flex items-center gap-2.5 pl-3 pr-4 py-2.5 rounded-full bg-gradient-to-r from-[#0A2875] via-[#1346D9] to-[#1A82F5] text-white shadow-xl shadow-[#1346D9]/30 hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-150 cursor-pointer border border-[#6BB3FA]/40"
+          aria-label="Toggle SmartQ Assistant"
+        >
+          {isOpen ? (
+            <X className="w-5 h-5" />
+          ) : (
+            <span className="relative flex items-center justify-center w-8 h-8 rounded-full bg-white/15 border border-[#6BB3FA]/40">
+              {/* Friendly Animated AI Bot Character SVG */}
+              <svg
+                viewBox="0 0 36 36"
+                className="w-6 h-6 sq-animate-float"
+                fill="none"
+                aria-hidden="true"
+              >
+                <line
+                  x1="18"
+                  y1="3"
+                  x2="18"
+                  y2="8"
+                  stroke="#6BB3FA"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                />
+                <circle cx="18" cy="3" r="2.2" fill="#6BB3FA" />
+                <rect
+                  x="7"
+                  y="8"
+                  width="22"
+                  height="18"
+                  rx="7"
+                  fill="#EFF6FF"
+                  stroke="#6BB3FA"
+                  strokeWidth="1.6"
+                />
+                <circle cx="14" cy="16.5" r="2.1" fill="#051238" />
+                <circle cx="22" cy="16.5" r="2.1" fill="#051238" />
+                <path
+                  d="M14 21.2C15.2 22.5 20.8 22.5 22 21.2"
+                  stroke="#1346D9"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M5 15V19M31 15V19"
+                  stroke="#6BB3FA"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#0A2875]" />
+            </span>
+          )}
+          <span className="text-sm font-semibold hidden sm:inline">
+            {isOpen ? 'Close Assistant' : 'SmartQ Assistant'}
+          </span>
+        </button>
+      </div>
     </div>
   )
 }
