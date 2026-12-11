@@ -8,13 +8,17 @@ import {
   ListOrdered,
   QrCode,
   BarChart3,
+  ShieldAlert,
 } from 'lucide-react'
 import DashboardLayout from '../../layouts/DashboardLayout'
+import { useAuth } from '../../context/AuthContext'
+import { subscribeToCampusSettings } from '../../services/queueService'
 import {
   subscribeToAllCounters,
   subscribeToAllDepartments,
   subscribeToAllQueues,
   subscribeToAllUsers,
+  subscribeToPriorityAuditLogs,
   subscribeToRecentTokens,
 } from '../../services/adminService'
 import AdminOverview from './AdminOverview'
@@ -23,6 +27,7 @@ import AdminStaff from './AdminStaff'
 import AdminStudents from './AdminStudents'
 import AdminQueues from './AdminQueues'
 import AdminQRCodes from './AdminQRCodes'
+import AdminPriority from './AdminPriority'
 import AdminReports from './AdminReports'
 
 const NAV_ITEMS = [
@@ -31,16 +36,20 @@ const NAV_ITEMS = [
   { to: '/admin/staff', label: 'Staff Management', icon: Users },
   { to: '/admin/students', label: 'Students', icon: GraduationCap },
   { to: '/admin/queues', label: 'Queue Management', icon: ListOrdered },
+  { to: '/admin/priority', label: 'Priority & Settings', icon: ShieldAlert },
   { to: '/admin/qr-codes', label: 'QR Codes', icon: QrCode },
   { to: '/admin/reports', label: 'Reports', icon: BarChart3 },
 ]
 
 export default function AdminDashboard() {
+  const { userProfile } = useAuth()
   const [users, setUsers] = useState([])
   const [departments, setDepartments] = useState([])
   const [counters, setCounters] = useState([])
   const [queues, setQueues] = useState([])
   const [tokens, setTokens] = useState([])
+  const [auditLogs, setAuditLogs] = useState([])
+  const [campusSettings, setCampusSettings] = useState({ priorityEnabled: true })
 
   useEffect(() => {
     const unsubUsers = subscribeToAllUsers(setUsers)
@@ -48,6 +57,8 @@ export default function AdminDashboard() {
     const unsubCounters = subscribeToAllCounters(setCounters)
     const unsubQueues = subscribeToAllQueues(setQueues)
     const unsubTokens = subscribeToRecentTokens(setTokens)
+    const unsubAudit = subscribeToPriorityAuditLogs(setAuditLogs)
+    const unsubSettings = subscribeToCampusSettings(setCampusSettings)
 
     return () => {
       unsubUsers()
@@ -55,6 +66,8 @@ export default function AdminDashboard() {
       unsubCounters()
       unsubQueues()
       unsubTokens()
+      unsubAudit()
+      unsubSettings()
     }
   }, [])
 
@@ -102,6 +115,17 @@ export default function AdminDashboard() {
               departments={departments}
               counters={counters}
               queues={queues}
+            />
+          }
+        />
+        <Route
+          path="priority"
+          element={
+            <AdminPriority
+              settings={campusSettings}
+              auditLogs={auditLogs}
+              tokens={tokens}
+              adminProfile={userProfile}
             />
           }
         />

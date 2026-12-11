@@ -12,6 +12,9 @@ const BADGE_STYLES = {
   admin: 'bg-blue-900 text-white border-blue-900',
   active: 'bg-emerald-50 text-emerald-700 border-emerald-200',
   inactive: 'bg-slate-100 text-slate-600 border-slate-200',
+  priority: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+  grant: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+  revoke: 'bg-rose-50 text-rose-700 border-rose-200',
 }
 
 export default function Badge({ status = 'waiting', children, className = '' }) {

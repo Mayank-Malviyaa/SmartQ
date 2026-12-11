@@ -4,6 +4,7 @@ import {
   calculateEstimatedWaitMinutes,
   formatEstimatedWait,
   getEffectiveAvgServiceTime,
+  sortQueueTokens,
 } from '../src/utils/waitingTime.js'
 import { getTodayDateKey } from '../src/utils/dateUtils.js'
 import {
@@ -12,6 +13,7 @@ import {
   validateStudentRegistration,
 } from '../src/utils/validators.js'
 import { getFriendlyAuthError } from '../src/utils/authErrors.js'
+import { generateAssistantReply } from '../src/services/chatbotService.js'
 
 test('calculateEstimatedWaitMinutes computes studentsAhead * avgTime', () => {
   assert.equal(calculateEstimatedWaitMinutes(10, 2.5), 25)
@@ -109,4 +111,51 @@ test('getFriendlyAuthError maps Firebase codes cleanly', () => {
     getFriendlyAuthError({ code: 'auth/email-already-in-use' }),
     /already exists/
   )
+})
+
+test('sortQueueTokens places priority tokens ahead while keeping FCFS order per tier', () => {
+  const tokens = [
+    { id: '1', tokenNumber: 'A001', sequenceNumber: 1, priorityLevel: 0 },
+    { id: '2', tokenNumber: 'A002', sequenceNumber: 2, priorityLevel: 1 },
+    { id: '3', tokenNumber: 'A003', sequenceNumber: 3, priorityLevel: 0 },
+    { id: '4', tokenNumber: 'A004', sequenceNumber: 4, priorityLevel: 1 },
+  ]
+  const sorted = sortQueueTokens(tokens)
+  assert.deepEqual(
+    sorted.map((t) => t.tokenNumber),
+    ['A002', 'A004', 'A001', 'A003']
+  )
+})
+
+test('generateAssistantReply does not invent unconfigured policies and checks student auth', () => {
+  const unauthReply = generateAssistantReply({
+    input: 'What is my token status?',
+    userProfile: null,
+  })
+  assert.match(unauthReply, /sign in/i)
+
+  const timingsReply = generateAssistantReply({
+    input: 'What are office timings?',
+    campusSettings: {},
+  })
+  assert.match(timingsReply, /not configured/i)
+
+  const studentReply = generateAssistantReply({
+    input: 'What is my token status?',
+    userProfile: { role: 'student', uid: 'u1' },
+    activeToken: {
+      id: 't1',
+      tokenNumber: 'A005',
+      serviceName: 'Exam Form Verification',
+      counterName: 'Counter 1',
+      status: 'waiting',
+      avgServiceTimeMinutes: 2.5,
+    },
+    queueTokens: [
+      { id: 't0', status: 'waiting' },
+      { id: 't1', status: 'waiting' },
+    ],
+  })
+  assert.match(studentReply, /A005/)
+  assert.match(studentReply, /Students ahead of you: 1/)
 })

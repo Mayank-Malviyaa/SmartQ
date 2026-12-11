@@ -1,0 +1,274 @@
+import { useEffect, useRef, useState } from 'react'
+import { Bot, MessageCircle, Send, Trash2, X } from 'lucide-react'
+import { useAuth } from '../../context/AuthContext'
+import {
+  subscribeToCampusSettings,
+  subscribeToQueueTokensToday,
+  subscribeToStudentTokens,
+  subscribeToTodayQueues,
+} from '../../services/queueService'
+import { generateAssistantReply } from '../../services/chatbotService'
+
+const SUGGESTED_PUBLIC = [
+  'How do I join a queue?',
+  'How does QR scanning work?',
+  'How do priority tokens work?',
+  'What services are available?',
+]
+
+const SUGGESTED_STUDENT = [
+  'What is my token status?',
+  'How many students ahead of me?',
+  'How do I cancel a token?',
+  'Office timings?',
+]
+
+function getNowTimeLabel() {
+  return new Date().toLocaleTimeString([], {
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+}
+
+const WELCOME_MSG = {
+  id: 'welcome',
+  sender: 'bot',
+  text: 'Hi! I am SmartQ Assistant. Ask me how to join a queue, scan QR codes, track your token, or check your live waiting status.',
+  time: getNowTimeLabel(),
+}
+
+export default function SmartQAssistant() {
+  const { currentUser, userProfile } = useAuth()
+  const [isOpen, setIsOpen] = useState(false)
+  const [messages, setMessages] = useState([WELCOME_MSG])
+  const [input, setInput] = useState('')
+  const [typing, setTyping] = useState(false)
+
+  const [campusSettings, setCampusSettings] = useState({})
+  const [liveQueues, setLiveQueues] = useState([])
+  const [studentTokens, setStudentTokens] = useState([])
+  const [queueTokens, setQueueTokens] = useState([])
+
+  const listEndRef = useRef(null)
+
+  const activeToken =
+    studentTokens.find((t) => t.status === 'waiting' || t.status === 'serving') ||
+    null
+
+  useEffect(() => {
+    const unsubSettings = subscribeToCampusSettings(setCampusSettings)
+    const unsubQueues = subscribeToTodayQueues(setLiveQueues)
+    return () => {
+      unsubSettings()
+      unsubQueues()
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!currentUser?.uid || userProfile?.role !== 'student') {
+      return undefined
+    }
+    return subscribeToStudentTokens(currentUser.uid, setStudentTokens)
+  }, [currentUser?.uid, userProfile?.role])
+
+  useEffect(() => {
+    if (!activeToken?.queueId) return undefined
+    return subscribeToQueueTokensToday(activeToken.queueId, setQueueTokens)
+  }, [activeToken?.queueId])
+
+  useEffect(() => {
+    if (isOpen) {
+      listEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+    }
+  }, [messages, typing, isOpen])
+
+  const sendMessage = (textToSend) => {
+    const clean = (textToSend || input).trim()
+    if (!clean || typing) return
+
+    const userMsg = {
+      id: `u-${Date.now()}`,
+      sender: 'user',
+      text: clean,
+      time: getNowTimeLabel(),
+    }
+
+    setMessages((prev) => [...prev, userMsg])
+    setInput('')
+    setTyping(true)
+
+    setTimeout(() => {
+      const reply = generateAssistantReply({
+        input: clean,
+        userProfile,
+        activeToken,
+        queueTokens,
+        campusSettings,
+        liveQueues,
+      })
+
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `b-${Date.now()}`,
+          sender: 'bot',
+          text: reply,
+          time: getNowTimeLabel(),
+        },
+      ])
+      setTyping(false)
+    }, 350)
+  }
+
+  const handleClear = () => {
+    setMessages([
+      {
+        ...WELCOME_MSG,
+        id: `welcome-${Date.now()}`,
+        time: getNowTimeLabel(),
+      },
+    ])
+  }
+
+  const suggestions =
+    userProfile?.role === 'student' ? SUGGESTED_STUDENT : SUGGESTED_PUBLIC
+
+  return (
+    <div className="fixed bottom-5 right-5 z-40">
+      {/* Chat Window */}
+      <div
+        className={`mb-3 w-[calc(100vw-2.5rem)] sm:w-96 rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden transition-all duration-200 origin-bottom-right ${
+          isOpen
+            ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto'
+            : 'opacity-0 scale-95 translate-y-3 pointer-events-none hidden'
+        }`}
+      >
+        {/* Header */}
+        <div className="bg-gradient-to-r from-blue-950 to-blue-800 text-white px-4 py-3.5 flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
+              <Bot className="w-5 h-5 text-sky-200" />
+            </div>
+            <div>
+              <h3 className="text-sm font-bold leading-none">SmartQ Assistant</h3>
+              <p className="text-[11px] text-sky-200 mt-1">
+                {userProfile?.role === 'student'
+                  ? 'Connected to your live queue'
+                  : 'Campus Queue Support'}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={handleClear}
+              title="Clear chat"
+              className="p-1.5 rounded-lg text-sky-200 hover:text-white hover:bg-white/10 cursor-pointer"
+            >
+              <Trash2 className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              aria-label="Close assistant"
+              className="p-1.5 rounded-lg text-sky-200 hover:text-white hover:bg-white/10 cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Messages */}
+        <div className="h-80 overflow-y-auto p-4 space-y-3 bg-slate-50/70">
+          {messages.map((m) => (
+            <div
+              key={m.id}
+              className={`flex flex-col ${
+                m.sender === 'user' ? 'items-end' : 'items-start'
+              }`}
+            >
+              <div
+                className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed shadow-2xs ${
+                  m.sender === 'user'
+                    ? 'bg-blue-900 text-white rounded-br-xs'
+                    : 'bg-white text-slate-800 border border-slate-200 rounded-bl-xs'
+                }`}
+              >
+                {m.text}
+              </div>
+              <span className="text-[10px] text-slate-400 mt-1 px-1">
+                {m.time}
+              </span>
+            </div>
+          ))}
+
+          {typing && (
+            <div className="flex items-start">
+              <div className="bg-white border border-slate-200 rounded-2xl rounded-bl-xs px-3.5 py-2.5 text-xs text-slate-500">
+                SmartQ Assistant is typing...
+              </div>
+            </div>
+          )}
+          <div ref={listEndRef} />
+        </div>
+
+        {/* Suggested Questions */}
+        <div className="px-3 py-2 bg-white border-t border-slate-100 flex gap-1.5 overflow-x-auto">
+          {suggestions.map((s) => (
+            <button
+              key={s}
+              type="button"
+              onClick={() => sendMessage(s)}
+              className="shrink-0 text-[11px] font-medium px-2.5 py-1 rounded-full bg-sky-50 text-blue-900 border border-sky-200 hover:bg-sky-100 transition-colors cursor-pointer"
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+
+        {/* Input */}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault()
+            sendMessage()
+          }}
+          className="p-3 bg-white border-t border-slate-200 flex items-center gap-2"
+        >
+          <input
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Ask a question..."
+            className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:border-blue-600 focus:ring-blue-100"
+          />
+          <button
+            type="submit"
+            disabled={!input.trim() || typing}
+            className="p-2 rounded-xl bg-blue-900 text-white hover:bg-blue-800 disabled:opacity-50 cursor-pointer"
+            aria-label="Send message"
+          >
+            <Send className="w-4 h-4" />
+          </button>
+        </form>
+      </div>
+
+      {/* Floating Launcher Button */}
+      <button
+        type="button"
+        onClick={() => setIsOpen((prev) => !prev)}
+        className="ml-auto flex items-center gap-2 px-4 py-3 rounded-full bg-blue-900 text-white shadow-lg hover:bg-blue-800 hover:shadow-xl transition-all duration-150 cursor-pointer"
+        aria-label="Toggle SmartQ Assistant"
+      >
+        {isOpen ? (
+          <X className="w-5 h-5" />
+        ) : (
+          <MessageCircle className="w-5 h-5" />
+        )}
+        <span className="text-sm font-semibold hidden sm:inline">
+          SmartQ Assistant
+        </span>
+      </button>
+    </div>
+  )
+}

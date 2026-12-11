@@ -8,4 +8,6 @@ export const COLLECTIONS = {
   TOKENS: 'tokens',
   NOTIFICATIONS: 'notifications',
   DAILY_STATISTICS: 'dailyStatistics',
+  SETTINGS: 'settings',
+  PRIORITY_AUDIT_LOGS: 'priorityAuditLogs',
 }

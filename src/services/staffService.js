@@ -11,6 +11,7 @@ import {
 import { db, isFirebaseConfigured } from '../firebase/config'
 import { COLLECTIONS } from '../firebase/collections'
 import { getTodayDateKey } from '../utils/dateUtils'
+import { sortQueueTokens } from './queueService'
 
 function ensureDb() {
   if (!isFirebaseConfigured || !db) {
@@ -52,9 +53,9 @@ export function subscribeToCounterTokensToday(counterId, onUpdate, onError) {
   return onSnapshot(
     q,
     (snap) => {
-      const items = snap.docs
-        .map((d) => ({ id: d.id, ...d.data() }))
-        .sort((a, b) => (a.sequenceNumber || 0) - (b.sequenceNumber || 0))
+      const items = sortQueueTokens(
+        snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+      )
       onUpdate(items)
     },
     onError
@@ -307,6 +308,99 @@ export async function recallStudentTransaction({ queueId, tokenId }) {
       title: `Recall: Token ${token.tokenNumber}`,
       message: `You are being recalled to ${token.counterName} immediately.`,
       type: 'called',
+      isRead: false,
+      createdAt: serverTimestamp(),
+    })
+
+    return token
+  })
+}
+
+/**
+ * Atomically assigns priority to an eligible waiting token and records an immutable audit log.
+ */
+export async function grantTokenPriorityTransaction({
+  tokenId,
+  reason,
+  staffProfile,
+}) {
+  ensureDb()
+  const cleanReason = (reason || '').trim()
+  if (!cleanReason) {
+    throw new Error('A mandatory priority reason is required.')
+  }
+
+  return runTransaction(db, async (tx) => {
+    const settingsRef = doc(db, COLLECTIONS.SETTINGS, 'campusConfig')
+    const tokenRef = doc(db, COLLECTIONS.TOKENS, tokenId)
+
+    const [settingsSnap, tokenSnap] = await Promise.all([
+      tx.get(settingsRef),
+      tx.get(tokenRef),
+    ])
+
+    if (settingsSnap.exists() && settingsSnap.data().priorityEnabled === false) {
+      throw new Error(
+        'Priority queue handling is currently disabled by the administrator.'
+      )
+    }
+
+    if (!tokenSnap.exists()) {
+      throw new Error('Token not found.')
+    }
+
+    const token = tokenSnap.data()
+
+    if (
+      staffProfile?.role === 'staff' &&
+      staffProfile?.assignedCounterId !== token.counterId
+    ) {
+      throw new Error('You can only manage priority for your assigned counter.')
+    }
+
+    if (token.status !== 'waiting') {
+      throw new Error(
+        `Only waiting tokens can receive priority (current status: ${token.status}).`
+      )
+    }
+
+    if (token.isPriority === true || (token.priorityLevel || 0) > 0) {
+      throw new Error(`Token ${token.tokenNumber} already has priority status.`)
+    }
+
+    tx.update(tokenRef, {
+      priorityLevel: 1,
+      isPriority: true,
+      priorityAssignedAt: serverTimestamp(),
+      priorityAssignedBy: staffProfile?.uid || '',
+      priorityAssignedByName: staffProfile?.fullName || 'Staff',
+    })
+
+    const auditRef = doc(collection(db, COLLECTIONS.PRIORITY_AUDIT_LOGS))
+    tx.set(auditRef, {
+      action: 'grant',
+      tokenId,
+      tokenNumber: token.tokenNumber,
+      studentId: token.studentId,
+      studentName: token.studentName,
+      studentRollNumber: token.studentRollNumber,
+      departmentId: token.departmentId,
+      departmentName: token.departmentName,
+      counterId: token.counterId,
+      counterName: token.counterName,
+      staffId: staffProfile?.uid || '',
+      staffName: staffProfile?.fullName || 'Staff',
+      reason: cleanReason,
+      createdAt: serverTimestamp(),
+    })
+
+    const notifRef = doc(collection(db, COLLECTIONS.NOTIFICATIONS))
+    tx.set(notifRef, {
+      userId: token.studentId,
+      tokenId,
+      title: `Priority Assigned — Token ${token.tokenNumber}`,
+      message: `Your token at ${token.counterName} has been upgraded to Priority status.`,
+      type: 'priority',
       isRead: false,
       createdAt: serverTimestamp(),
     })

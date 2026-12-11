@@ -23,13 +23,25 @@ export default function ActiveTokenCard({ token, onCancelled }) {
   }, [token?.queueId])
 
   const servingToken = queueTokens.find((t) => t.status === 'serving')
-  const waitingBeforeMe = queueTokens.filter(
-    (t) =>
-      t.status === 'waiting' &&
-      (t.sequenceNumber || 0) < (token.sequenceNumber || 0)
-  )
+  const waitingQueue = queueTokens.filter((t) => t.status === 'waiting')
+  const myWaitingIndex = waitingQueue.findIndex((t) => t.id === token.id)
 
-  const studentsAhead = token.status === 'serving' ? 0 : waitingBeforeMe.length
+  const isPriorityToken = Boolean(token.isPriority || (token.priorityLevel || 0) > 0)
+  const studentsAhead =
+    token.status === 'serving'
+      ? 0
+      : myWaitingIndex >= 0
+        ? myWaitingIndex
+        : waitingQueue.filter(
+            (t) => (t.sequenceNumber || 0) < (token.sequenceNumber || 0)
+          ).length
+  const hasPriorityAhead =
+    !isPriorityToken &&
+    token.status === 'waiting' &&
+    waitingQueue
+      .slice(0, studentsAhead)
+      .some((t) => t.isPriority || (t.priorityLevel || 0) > 0)
+
   const queuePosition = token.status === 'serving' ? 0 : studentsAhead + 1
   const effectiveAvg = getEffectiveAvgServiceTime(
     queueTokens,
@@ -57,11 +69,12 @@ export default function ActiveTokenCard({ token, onCancelled }) {
               <Ticket className="w-6 h-6" />
             </div>
             <div>
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2.5 flex-wrap">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                   Active Token
                 </span>
                 <Badge status={token.status} />
+                {isPriorityToken && <Badge status="priority">Priority</Badge>}
               </div>
               <h3 className="text-3xl font-extrabold text-blue-950 tracking-tight mt-0.5">
                 {token.tokenNumber}
@@ -128,6 +141,14 @@ export default function ActiveTokenCard({ token, onCancelled }) {
             </p>
           </div>
         </div>
+
+        {hasPriorityAhead && (
+          <div className="mb-4 rounded-xl bg-indigo-50/80 border border-indigo-200/80 px-3.5 py-2.5 text-xs text-indigo-900">
+            Queue order has adjusted to accommodate authorized priority
+            verification ahead. Your estimated waiting time updates
+            automatically.
+          </div>
+        )}
 
         {token.status === 'waiting' && (
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-slate-200/80">

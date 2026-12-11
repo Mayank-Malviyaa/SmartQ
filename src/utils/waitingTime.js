@@ -1,3 +1,11 @@
+export function sortQueueTokens(tokens = []) {
+  return [...tokens].sort((a, b) => {
+    const priDiff = (b.priorityLevel || 0) - (a.priorityLevel || 0)
+    if (priDiff !== 0) return priDiff
+    return (a.sequenceNumber || 0) - (b.sequenceNumber || 0)
+  })
+}
+
 // Uses historical completed tokens when >= 3 samples exist;
 // otherwise falls back to the admin-configured default average service time.
 export function getEffectiveAvgServiceTime(

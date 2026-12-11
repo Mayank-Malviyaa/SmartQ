@@ -10,13 +10,17 @@ import {
   Building2,
   Monitor,
   Clock,
+  ShieldAlert,
 } from 'lucide-react'
 import DashboardLayout from '../../layouts/DashboardLayout'
 import { Alert, Badge, Button, Card, EmptyState } from '../../components/ui'
+import GivePriorityModal from '../../components/staff/GivePriorityModal'
 import { useAuth } from '../../context/AuthContext'
+import { subscribeToCampusSettings } from '../../services/queueService'
 import {
   callNextTokenTransaction,
   completeTokenTransaction,
+  grantTokenPriorityTransaction,
   recallStudentTransaction,
   skipTokenTransaction,
   subscribeToCounterQueuesToday,
@@ -35,14 +39,18 @@ export default function StaffDashboard() {
 
   const [queues, setQueues] = useState([])
   const [tokens, setTokens] = useState([])
+  const [campusSettings, setCampusSettings] = useState({ priorityEnabled: true })
+  const [priorityModalOpen, setPriorityModalOpen] = useState(false)
   const [actionLoading, setActionLoading] = useState('')
   const [feedback, setFeedback] = useState({ type: '', text: '' })
 
   useEffect(() => {
-    if (!counterId) return undefined
+    const unsubSettings = subscribeToCampusSettings(setCampusSettings)
+    if (!counterId) return () => unsubSettings()
     const unsubQueues = subscribeToCounterQueuesToday(counterId, setQueues)
     const unsubTokens = subscribeToCounterTokensToday(counterId, setTokens)
     return () => {
+      unsubSettings()
       unsubQueues()
       unsubTokens()
     }
@@ -119,6 +127,18 @@ export default function StaffDashboard() {
         }),
       `Recalled student ${tokenToRecall.studentName} (${tokenToRecall.tokenNumber}).`
     )
+  }
+
+  const handleConfirmPriority = async ({ tokenId, reason, token }) => {
+    await grantTokenPriorityTransaction({
+      tokenId,
+      reason,
+      staffProfile: userProfile,
+    })
+    setFeedback({
+      type: 'success',
+      text: `Priority assigned to ${token?.tokenNumber} (${token?.studentName}).`,
+    })
   }
 
   if (!counterId) {
@@ -311,6 +331,23 @@ export default function StaffDashboard() {
                       <RotateCcw className="w-4 h-4" />
                       RECALL STUDENT
                     </Button>
+
+                    {campusSettings?.priorityEnabled !== false && (
+                      <Button
+                        variant="outline"
+                        size="lg"
+                        disabled={
+                          waitingTokens.filter(
+                            (t) => !t.isPriority && (t.priorityLevel || 0) === 0
+                          ).length === 0
+                        }
+                        onClick={() => setPriorityModalOpen(true)}
+                        className="sm:col-span-2 text-indigo-800 border-indigo-200 bg-indigo-50/50 hover:bg-indigo-50"
+                      >
+                        <ShieldAlert className="w-4 h-4" />
+                        GIVE PRIORITY
+                      </Button>
+                    )}
                   </div>
                 </Card>
 
@@ -335,9 +372,14 @@ export default function StaffDashboard() {
                           }`}
                         >
                           <div>
-                            <span className="font-bold text-sm text-blue-950">
-                              {t.tokenNumber}
-                            </span>
+                            <div className="flex items-center gap-2">
+                              <span className="font-bold text-sm text-blue-950">
+                                {t.tokenNumber}
+                              </span>
+                              {(t.isPriority || (t.priorityLevel || 0) > 0) && (
+                                <Badge status="priority">Priority</Badge>
+                              )}
+                            </div>
                             <p className="text-xs text-slate-600">
                               {t.studentName} ({t.studentRollNumber})
                             </p>
@@ -441,6 +483,13 @@ export default function StaffDashboard() {
           }
         />
       </Routes>
+
+      <GivePriorityModal
+        isOpen={priorityModalOpen}
+        onClose={() => setPriorityModalOpen(false)}
+        waitingTokens={waitingTokens}
+        onConfirmPriority={handleConfirmPriority}
+      />
     </DashboardLayout>
   )
 }

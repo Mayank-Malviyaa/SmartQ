@@ -14,6 +14,7 @@ import {
   onSnapshot,
   orderBy,
   query,
+  runTransaction,
   serverTimestamp,
   setDoc,
   updateDoc,
@@ -335,5 +336,92 @@ export async function resetDailyQueue(queueId) {
     currentTokenNumber: null,
     status: 'open',
     updatedAt: serverTimestamp(),
+  })
+}
+
+// --- Priority Management & Campus Settings ---
+
+export function subscribeToPriorityAuditLogs(onUpdate, onError, maxCount = 200) {
+  if (!db) {
+    onUpdate([])
+    return () => {}
+  }
+  const q = query(
+    collection(db, COLLECTIONS.PRIORITY_AUDIT_LOGS),
+    orderBy('createdAt', 'desc'),
+    limit(maxCount)
+  )
+  return onSnapshot(
+    q,
+    (snap) => {
+      onUpdate(snap.docs.map((d) => ({ id: d.id, ...d.data() })))
+    },
+    onError
+  )
+}
+
+export async function updateCampusSettings(updates, adminProfile) {
+  ensureDb()
+  await setDoc(
+    doc(db, COLLECTIONS.SETTINGS, 'campusConfig'),
+    {
+      ...updates,
+      updatedBy: adminProfile?.uid || '',
+      updatedByName: adminProfile?.fullName || 'Admin',
+      updatedAt: serverTimestamp(),
+    },
+    { merge: true }
+  )
+}
+
+export async function revokeTokenPriorityTransaction({
+  tokenId,
+  reason = 'Revoked by administrator',
+  adminProfile,
+}) {
+  ensureDb()
+  return runTransaction(db, async (tx) => {
+    const tokenRef = doc(db, COLLECTIONS.TOKENS, tokenId)
+    const tokenSnap = await tx.get(tokenRef)
+    if (!tokenSnap.exists()) {
+      throw new Error('Token not found.')
+    }
+
+    const token = tokenSnap.data()
+    if (token.status !== 'waiting') {
+      throw new Error(
+        `Cannot revoke priority on a token with status "${token.status}".`
+      )
+    }
+    if (!token.isPriority && (token.priorityLevel || 0) === 0) {
+      throw new Error('This token does not currently have priority status.')
+    }
+
+    tx.update(tokenRef, {
+      priorityLevel: 0,
+      isPriority: false,
+      priorityRevokedAt: serverTimestamp(),
+      priorityRevokedBy: adminProfile?.uid || '',
+    })
+
+    const auditRef = doc(collection(db, COLLECTIONS.PRIORITY_AUDIT_LOGS))
+    tx.set(auditRef, {
+      action: 'revoke',
+      tokenId,
+      tokenNumber: token.tokenNumber,
+      studentId: token.studentId,
+      studentName: token.studentName,
+      studentRollNumber: token.studentRollNumber,
+      departmentId: token.departmentId,
+      departmentName: token.departmentName,
+      counterId: token.counterId,
+      counterName: token.counterName,
+      staffId: adminProfile?.uid || '',
+      staffName: adminProfile?.fullName || 'Admin',
+      reason: reason.trim() || 'Revoked by administrator',
+      createdAt: serverTimestamp(),
+    })
+
+    return token
   })
 }

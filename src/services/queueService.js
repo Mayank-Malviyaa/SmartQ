@@ -15,6 +15,9 @@ import {
 import { db, isFirebaseConfigured } from '../firebase/config'
 import { COLLECTIONS } from '../firebase/collections'
 import { getTodayDateKey } from '../utils/dateUtils'
+import { sortQueueTokens } from '../utils/waitingTime'
+
+export { sortQueueTokens }
 
 function ensureDb() {
   if (!isFirebaseConfigured || !db) {
@@ -107,6 +110,24 @@ export function subscribeToStudentTokens(studentId, onUpdate, onError) {
   )
 }
 
+export function subscribeToCampusSettings(onUpdate, onError) {
+  if (!db) {
+    onUpdate({ priorityEnabled: true })
+    return () => {}
+  }
+  return onSnapshot(
+    doc(db, COLLECTIONS.SETTINGS, 'campusConfig'),
+    (snap) => {
+      onUpdate(
+        snap.exists()
+          ? { priorityEnabled: true, ...snap.data() }
+          : { priorityEnabled: true }
+      )
+    },
+    onError
+  )
+}
+
 /**
  * Subscribe to all tokens for a specific queue today
  * so students and live boards see exact real-time positions.
@@ -125,9 +146,9 @@ export function subscribeToQueueTokensToday(queueId, onUpdate, onError) {
   return onSnapshot(
     q,
     (snap) => {
-      const items = snap.docs
-        .map((d) => ({ id: d.id, ...d.data() }))
-        .sort((a, b) => (a.sequenceNumber || 0) - (b.sequenceNumber || 0))
+      const items = sortQueueTokens(
+        snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+      )
       onUpdate(items)
     },
     onError
@@ -218,6 +239,8 @@ export async function joinQueueTransaction({
       studentId,
       studentName,
       studentRollNumber,
+      priorityLevel: 0,
+      isPriority: false,
       status: 'waiting',
       createdAt: serverTimestamp(),
       calledAt: null,
