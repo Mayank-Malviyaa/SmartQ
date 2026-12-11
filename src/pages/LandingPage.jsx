@@ -31,7 +31,8 @@ import {
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { subscribeToCampusSettings } from '../services/queueService'
-import { Alert, Button, Input } from '../components/ui'
+import { Alert, Button, Input, ThemeToggle } from '../components/ui'
+import TypewriterText from '../components/ui/TypewriterText'
 import { validateEmail } from '../utils/validators'
 
 const NAV_LINKS = [
@@ -216,37 +217,38 @@ export default function LandingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#051238] text-[#0F172A] dark:text-slate-100 transition-colors">
       {/* 1. Navigation Bar */}
-      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+      <header className="sticky top-0 z-40 bg-white/85 dark:bg-[#051238]/85 backdrop-blur-md border-b border-slate-200/80 dark:border-[#1E3A8A]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <a href="#home" className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0A2875] to-[#1A82F5] text-white flex items-center justify-center font-bold text-sm shadow-xs">
               SQ
             </div>
             <div>
-              <span className="font-extrabold text-lg text-[#051238] tracking-tight block leading-none">
+              <span className="font-extrabold text-lg text-[#051238] dark:text-white tracking-tight block leading-none">
                 SmartQ Campus
               </span>
-              <span className="text-[10px] font-medium text-[#64748B]">
+              <span className="text-[10px] font-medium text-[#64748B] dark:text-[#6BB3FA]">
                 Less Waiting. More Doing.
               </span>
             </div>
           </a>
 
-          <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#64748B]">
+          <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#64748B] dark:text-blue-100/80">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="hover:text-[#1346D9] transition-colors"
+                className="hover:text-[#1346D9] dark:hover:text-[#6BB3FA] transition-colors"
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-2.5">
+            <ThemeToggle />
             {currentUser ? (
               <Link to={dashboardPath}>
                 <Button size="sm">
@@ -271,23 +273,26 @@ export default function LandingPage() {
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((p) => !p)}
-            className="lg:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-100 cursor-pointer"
-            aria-label="Toggle navigation"
-          >
-            {mobileMenuOpen ? (
-              <X className="w-5 h-5" />
-            ) : (
-              <Menu className="w-5 h-5" />
-            )}
-          </button>
+          <div className="flex items-center gap-2 lg:hidden">
+            <ThemeToggle />
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((p) => !p)}
+              className="p-2 rounded-xl text-slate-700 dark:text-blue-100 hover:bg-slate-100 dark:hover:bg-white/10 cursor-pointer"
+              aria-label="Toggle navigation"
+            >
+              {mobileMenuOpen ? (
+                <X className="w-5 h-5" />
+              ) : (
+                <Menu className="w-5 h-5" />
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Nav Menu */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-3">
+          <div className="lg:hidden border-t border-slate-200 dark:border-[#1E3A8A]/50 bg-white dark:bg-[#051238] px-4 py-4 space-y-3">
             <div className="flex flex-col space-y-2">
               {NAV_LINKS.map((link) => (
                 <a
@@ -326,26 +331,32 @@ export default function LandingPage() {
         )}
       </header>
 
-      {/* 2. Hero Section */}
+      {/* 2. Hero Section (Live Animated Mesh Background + Typewriter + Gradient Highlight) */}
       <section
         id="home"
-        className="relative overflow-hidden bg-gradient-to-b from-[#EFF6FF]/75 via-[#F8FAFC] to-white pt-14 pb-20 lg:pt-20 lg:pb-28"
+        className="relative overflow-hidden bg-gradient-to-br from-[#EFF6FF] via-[#F8FAFC] to-[#DBEAFE]/70 dark:from-[#051238] dark:via-[#0A193F] dark:to-[#0A2875] sq-animate-mesh pt-14 pb-20 lg:pt-20 lg:pb-28"
       >
-        <div className="sq-animate-glow pointer-events-none -top-24 -left-24 absolute w-96 h-96 rounded-full bg-[#6BB3FA]/20 blur-3xl" />
-        <div className="sq-animate-glow pointer-events-none top-20 right-0 absolute w-80 h-80 rounded-full bg-[#1A82F5]/10 blur-3xl" />
+        <div className="pointer-events-none absolute inset-0 sq-grid-pattern opacity-65" />
+        <div className="sq-animate-glow pointer-events-none -top-24 -left-24 absolute w-96 h-96 rounded-full bg-[#6BB3FA]/30 blur-3xl" />
+        <div className="sq-animate-glow pointer-events-none top-16 right-0 absolute w-96 h-96 rounded-full bg-[#1A82F5]/20 blur-3xl" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
           <div className="lg:col-span-6 space-y-6 sq-animate-fade-up">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFF6FF] border border-[#6BB3FA]/50 text-[#0A2875] text-xs font-semibold shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 text-[#1A82F5]" />
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-white/10 backdrop-blur-sm border border-[#6BB3FA]/50 text-[#0A2875] dark:text-[#6BB3FA] text-xs font-semibold shadow-2xs">
+              <Sparkles className="w-3.5 h-3.5 text-[#1A82F5] dark:text-[#6BB3FA]" />
               Your Campus Queue, Simplified
             </span>
 
-            <h1 className="text-4xl sm:text-5xl font-extrabold text-[#051238] tracking-tight leading-[1.12]">
-              Say Goodbye to Long Queues. Experience Smarter Campus Management.
+            <h1 className="text-4xl sm:text-5xl font-extrabold text-[#051238] dark:text-white tracking-tight leading-[1.18]">
+              Say{' '}
+              <span className="inline-block px-3 py-0.5 rounded-2xl bg-gradient-to-r from-[#1346D9] to-[#1A82F5] text-white shadow-sm">
+                Goodbye
+              </span>{' '}
+              to Long Queues. Experience{' '}
+              <TypewriterText />
             </h1>
 
-            <p className="text-base sm:text-lg text-[#64748B] leading-relaxed max-w-xl">
+            <p className="text-base sm:text-lg text-[#64748B] dark:text-blue-100/80 leading-relaxed max-w-xl">
               SmartQ Campus transforms traditional college verification queues
               into a simple, transparent and digital experience. Join queues
               online, track your token in real time and spend less time waiting.
@@ -483,25 +494,25 @@ export default function LandingPage() {
       </section>
 
       {/* 3. Problem and Solution */}
-      <section className="py-20 bg-white border-t border-slate-100">
+      <section className="py-20 bg-white dark:bg-[#081538] border-t border-slate-100 dark:border-[#1E3A8A]/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mx-auto text-center">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-blue-950">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#051238] dark:text-white">
               Campus Administration Shouldn&apos;t Mean Waiting in Lines.
             </h2>
-            <p className="mt-3 text-slate-600">
+            <p className="mt-3 text-[#64748B] dark:text-blue-100/75">
               Replace crowded corridors and paper slips with a structured,
               transparent digital verification workflow.
             </p>
           </div>
 
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="rounded-2xl border border-rose-200/80 bg-rose-50/40 p-7">
-              <h3 className="text-lg font-bold text-rose-950 mb-4 flex items-center gap-2">
-                <AlertCircle className="w-5 h-5 text-rose-600" />
+            <div className="rounded-2xl border border-rose-200/80 dark:border-rose-500/30 bg-rose-50/40 dark:bg-rose-950/20 p-7">
+              <h3 className="text-lg font-bold text-rose-950 dark:text-rose-200 mb-4 flex items-center gap-2">
+                <AlertCircle className="w-5 h-5 text-rose-600 dark:text-rose-400" />
                 Traditional Campus Challenges
               </h3>
-              <ul className="space-y-3 text-sm text-slate-700">
+              <ul className="space-y-3 text-sm text-slate-700 dark:text-slate-200">
                 {[
                   'Long physical queues outside verification windows',
                   'Unnecessary crowding during exam and scholarship deadlines',
@@ -517,12 +528,12 @@ export default function LandingPage() {
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-sky-200 bg-sky-50/50 p-7">
-              <h3 className="text-lg font-bold text-blue-950 mb-4 flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-blue-700" />
+            <div className="rounded-2xl border border-[#6BB3FA]/40 bg-[#EFF6FF]/60 dark:bg-[#0A2875]/40 p-7">
+              <h3 className="text-lg font-bold text-[#051238] dark:text-white mb-4 flex items-center gap-2">
+                <CheckCircle2 className="w-5 h-5 text-[#1A82F5] dark:text-[#6BB3FA]" />
                 The SmartQ Campus Solution
               </h3>
-              <ul className="space-y-3 text-sm text-slate-700">
+              <ul className="space-y-3 text-sm text-slate-700 dark:text-blue-100/90">
                 {[
                   'Students join queues online or by scanning counter QR codes',
                   'Live token tracking eliminates hallway overcrowding',
@@ -542,13 +553,13 @@ export default function LandingPage() {
       </section>
 
       {/* 4. Our Services */}
-      <section id="services" className="py-20 bg-slate-50 border-t border-slate-100">
+      <section id="services" className="py-20 bg-[#F8FAFC] dark:bg-[#051238] border-t border-slate-100 dark:border-[#1E3A8A]/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mx-auto text-center">
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-700">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#1346D9] dark:text-[#6BB3FA]">
               Our Services
             </span>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-blue-950">
+            <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[#051238] dark:text-white">
               Built for Every Campus Verification Desk
             </h2>
           </div>
@@ -557,13 +568,13 @@ export default function LandingPage() {
             {SERVICES.map(({ icon: Icon, title, desc }) => (
               <div
                 key={title}
-                className="rounded-2xl bg-white border border-slate-200/90 p-6 shadow-2xs hover:shadow-md hover:border-sky-300 transition-all"
+                className="rounded-2xl bg-white dark:bg-[#0A193F] border border-slate-200/90 dark:border-[#1E3A8A]/50 p-6 shadow-2xs hover:shadow-md hover:border-[#6BB3FA] transition-all"
               >
-                <div className="w-11 h-11 rounded-xl bg-sky-50 text-blue-900 flex items-center justify-center mb-4">
+                <div className="w-11 h-11 rounded-xl bg-[#EFF6FF] dark:bg-[#1346D9]/30 text-[#1346D9] dark:text-[#6BB3FA] flex items-center justify-center mb-4">
                   <Icon className="w-5 h-5" />
                 </div>
-                <h3 className="text-base font-bold text-slate-900">{title}</h3>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                <h3 className="text-base font-bold text-[#0F172A] dark:text-white">{title}</h3>
+                <p className="mt-2 text-sm text-[#64748B] dark:text-blue-100/75 leading-relaxed">
                   {desc}
                 </p>
               </div>
@@ -573,13 +584,13 @@ export default function LandingPage() {
       </section>
 
       {/* 5. How It Works */}
-      <section id="how-it-works" className="py-20 bg-white border-t border-slate-100">
+      <section id="how-it-works" className="py-20 bg-white dark:bg-[#081538] border-t border-slate-100 dark:border-[#1E3A8A]/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mx-auto text-center">
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-700">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#1346D9] dark:text-[#6BB3FA]">
               How It Works
             </span>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-blue-950">
+            <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[#051238] dark:text-white">
               Four Simple Steps from Scan to Verification
             </h2>
           </div>
@@ -588,18 +599,18 @@ export default function LandingPage() {
             {STEPS.map(({ step, icon: Icon, title, desc }) => (
               <div
                 key={step}
-                className="rounded-2xl border border-slate-200 bg-slate-50/50 p-6"
+                className="rounded-2xl border border-slate-200 dark:border-[#1E3A8A]/50 bg-[#F8FAFC] dark:bg-[#0A193F] p-6"
               >
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-xs font-extrabold text-blue-800 tracking-wider">
+                  <span className="text-xs font-extrabold text-[#1346D9] dark:text-[#6BB3FA] tracking-wider">
                     {step}
                   </span>
-                  <div className="w-9 h-9 rounded-xl bg-blue-900 text-white flex items-center justify-center">
+                  <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0A2875] to-[#1A82F5] text-white flex items-center justify-center">
                     <Icon className="w-4 h-4" />
                   </div>
                 </div>
-                <h3 className="text-base font-bold text-slate-900">{title}</h3>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                <h3 className="text-base font-bold text-[#0F172A] dark:text-white">{title}</h3>
+                <p className="mt-2 text-sm text-[#64748B] dark:text-blue-100/75 leading-relaxed">
                   {desc}
                 </p>
               </div>
@@ -609,13 +620,13 @@ export default function LandingPage() {
       </section>
 
       {/* 6. Key Features */}
-      <section id="features" className="py-20 bg-slate-50 border-t border-slate-100">
+      <section id="features" className="py-20 bg-[#F8FAFC] dark:bg-[#051238] border-t border-slate-100 dark:border-[#1E3A8A]/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mx-auto text-center">
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-700">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#1346D9] dark:text-[#6BB3FA]">
               Key Features
             </span>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-blue-950">
+            <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[#051238] dark:text-white">
               Complete Platform for Students, Staff & Admins
             </h2>
           </div>
@@ -624,13 +635,13 @@ export default function LandingPage() {
             {FEATURES.map(({ icon: Icon, title, desc }) => (
               <div
                 key={title}
-                className="rounded-2xl bg-white border border-slate-200/90 p-5 hover:border-sky-300 transition-colors"
+                className="rounded-2xl bg-white dark:bg-[#0A193F] border border-slate-200/90 dark:border-[#1E3A8A]/50 p-5 hover:border-[#6BB3FA] transition-colors"
               >
-                <div className="w-10 h-10 rounded-xl bg-blue-950 text-sky-200 flex items-center justify-center mb-3.5">
+                <div className="w-10 h-10 rounded-xl bg-[#051238] dark:bg-[#1346D9]/40 text-[#6BB3FA] flex items-center justify-center mb-3.5">
                   <Icon className="w-5 h-5" />
                 </div>
-                <h3 className="text-sm font-bold text-slate-900">{title}</h3>
-                <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                <h3 className="text-sm font-bold text-[#0F172A] dark:text-white">{title}</h3>
+                <p className="mt-1.5 text-xs text-[#64748B] dark:text-blue-100/75 leading-relaxed">
                   {desc}
                 </p>
               </div>
@@ -671,16 +682,16 @@ export default function LandingPage() {
       </section>
 
       {/* 7B. Multi-Sector Solutions */}
-      <section className="py-20 bg-[#F8FAFC] border-t border-slate-100">
+      <section className="py-20 bg-[#F8FAFC] dark:bg-[#051238] border-t border-slate-100 dark:border-[#1E3A8A]/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mx-auto text-center">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#1346D9] dark:text-[#6BB3FA]">
               Scalable SaaS Architecture
             </span>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[#101F46]">
+            <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[#051238] dark:text-white">
               Solutions Beyond Campus
             </h2>
-            <p className="mt-3 text-sm text-[#64748B]">
+            <p className="mt-3 text-sm text-[#64748B] dark:text-blue-100/75">
               Built first for colleges, and designed to adapt cleanly to any
               high-footfall service environment.
             </p>
@@ -690,13 +701,13 @@ export default function LandingPage() {
             {SOLUTIONS.map(({ icon: Icon, title, desc }) => (
               <div
                 key={title}
-                className="rounded-2xl bg-white border border-slate-200/90 p-6 shadow-2xs hover:border-[#2563EB]/40 transition-colors"
+                className="rounded-2xl bg-white dark:bg-[#0A193F] border border-slate-200/90 dark:border-[#1E3A8A]/50 p-6 shadow-2xs hover:border-[#1A82F5] transition-colors"
               >
-                <div className="w-11 h-11 rounded-xl bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center mb-4">
+                <div className="w-11 h-11 rounded-xl bg-[#EFF6FF] dark:bg-[#1346D9]/30 text-[#1346D9] dark:text-[#6BB3FA] flex items-center justify-center mb-4">
                   <Icon className="w-5 h-5" />
                 </div>
-                <h3 className="text-base font-bold text-[#0F172A]">{title}</h3>
-                <p className="mt-2 text-xs text-[#64748B] leading-relaxed">
+                <h3 className="text-base font-bold text-[#0F172A] dark:text-white">{title}</h3>
+                <p className="mt-2 text-xs text-[#64748B] dark:text-blue-100/75 leading-relaxed">
                   {desc}
                 </p>
               </div>
@@ -706,18 +717,18 @@ export default function LandingPage() {
       </section>
 
       {/* 8. About Us */}
-      <section id="about" className="py-20 bg-white border-t border-slate-100">
+      <section id="about" className="py-20 bg-white dark:bg-[#081538] border-t border-slate-100 dark:border-[#1E3A8A]/40">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="w-12 h-12 rounded-2xl bg-sky-50 text-blue-900 flex items-center justify-center mx-auto mb-4">
+          <div className="w-12 h-12 rounded-2xl bg-[#EFF6FF] dark:bg-[#1346D9]/30 text-[#1346D9] dark:text-[#6BB3FA] flex items-center justify-center mx-auto mb-4">
             <Users className="w-6 h-6" />
           </div>
-          <span className="text-xs font-bold uppercase tracking-wider text-blue-700">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#1346D9] dark:text-[#6BB3FA]">
             About SmartQ Campus
           </span>
-          <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-blue-950">
+          <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[#051238] dark:text-white">
             Modernizing Campus Administration
           </h2>
-          <p className="mt-4 text-slate-600 leading-relaxed">
+          <p className="mt-4 text-[#64748B] dark:text-blue-100/80 leading-relaxed">
             SmartQ Campus is a digital queue and verification management platform
             created to help colleges replace manual paper lines with structured,
             real-time token workflows. Our mission is to save students&apos; time
@@ -728,25 +739,25 @@ export default function LandingPage() {
       </section>
 
       {/* 9. Contact Us */}
-      <section id="contact" className="py-20 bg-slate-50 border-t border-slate-200/80">
+      <section id="contact" className="py-20 bg-[#F8FAFC] dark:bg-[#051238] border-t border-slate-200/80 dark:border-[#1E3A8A]/40">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8">
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-700">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#1346D9] dark:text-[#6BB3FA]">
               Contact Us
             </span>
-            <h2 className="mt-2 text-3xl font-extrabold text-blue-950">
+            <h2 className="mt-2 text-3xl font-extrabold text-[#051238] dark:text-white">
               Get in Touch with Administration
             </h2>
             {campusSettings?.contactEmail && (
-              <p className="mt-2 text-sm text-slate-600 inline-flex items-center gap-1.5">
-                <Mail className="w-4 h-4 text-blue-800" />
+              <p className="mt-2 text-sm text-[#64748B] dark:text-blue-100/80 inline-flex items-center gap-1.5">
+                <Mail className="w-4 h-4 text-[#1A82F5] dark:text-[#6BB3FA]" />
                 Configured Admin Email:{' '}
                 <strong>{campusSettings.contactEmail}</strong>
               </p>
             )}
           </div>
 
-          <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-xs">
+          <div className="rounded-2xl bg-white dark:bg-[#0A193F] border border-slate-200 dark:border-[#1E3A8A]/50 p-6 sm:p-8 shadow-xs">
             {contactNotice && (
               <Alert type="info" className="mb-5">
                 {contactNotice}

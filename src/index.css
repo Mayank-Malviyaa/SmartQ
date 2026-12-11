@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @plugin "daisyui";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @plugin "daisyui/theme" {
   name: "smartq";
@@ -35,6 +36,45 @@
 
   --color-error: #e11d48;
   --color-error-content: #ffffff;
+
+  --radius-selector: 0.75rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1rem;
+}
+
+@plugin "daisyui/theme" {
+  name: "smartq-dark";
+  prefersdark: true;
+  color-scheme: dark;
+
+  --color-base-100: #0a193f;
+  --color-base-200: #051238;
+  --color-base-300: #162d66;
+  --color-base-content: #f1f5f9;
+
+  --color-primary: #1a82f5;
+  --color-primary-content: #ffffff;
+
+  --color-secondary: #6bb3fa;
+  --color-secondary-content: #051238;
+
+  --color-accent: #1346d9;
+  --color-accent-content: #eff6ff;
+
+  --color-neutral: #0a2875;
+  --color-neutral-content: #f8fafc;
+
+  --color-info: #6bb3fa;
+  --color-info-content: #051238;
+
+  --color-success: #10b981;
+  --color-success-content: #051238;
+
+  --color-warning: #f59e0b;
+  --color-warning-content: #051238;
+
+  --color-error: #fb7185;
+  --color-error-content: #051238;
 
   --radius-selector: 0.75rem;
   --radius-field: 0.75rem;
@@ -81,8 +121,26 @@
     opacity: 0.45;
   }
   50% {
-    transform: scale(1.08) translate(10px, -10px);
-    opacity: 0.65;
+    transform: scale(1.1) translate(16px, -14px);
+    opacity: 0.7;
+  }
+}
+
+@keyframes sqMeshDrift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes sqCaretBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
   }
 }
 
@@ -98,6 +156,28 @@
   animation: sqGlowShift 8s ease-in-out infinite;
 }
 
+.sq-animate-mesh {
+  background-size: 200% 200%;
+  animation: sqMeshDrift 14s ease infinite;
+}
+
+.sq-caret {
+  animation: sqCaretBlink 1s step-end infinite;
+}
+
+.sq-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(19, 70, 217, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(19, 70, 217, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.dark .sq-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(107, 179, 250, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(107, 179, 250, 0.08) 1px, transparent 1px);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -107,6 +187,12 @@
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     background-color: var(--sq-bg);
     color: var(--sq-text);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .dark body {
+    background-color: #051238;
+    color: #f1f5f9;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -119,7 +205,9 @@
     }
     .sq-animate-float,
     .sq-animate-fade-up,
-    .sq-animate-glow {
+    .sq-animate-glow,
+    .sq-animate-mesh,
+    .sq-caret {
       animation: none !important;
     }
     *, *::before, *::after {

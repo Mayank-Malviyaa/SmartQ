@@ -3,7 +3,7 @@ import { NavLink, useNavigate } from 'react-router-dom'
 import { Menu, X, LogOut, Bell } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { useNotifications } from '../context/NotificationContext'
-import { Badge } from '../components/ui'
+import { Badge, ThemeToggle } from '../components/ui'
 import NotificationDrawer from '../components/ui/NotificationDrawer'
 
 function SidebarContent({
@@ -110,7 +110,7 @@ export default function DashboardLayout({
   const role = userProfile?.role || 'student'
 
   return (
-    <div className="min-h-screen flex bg-[#F8FAFC]">
+    <div className="min-h-screen flex bg-[#F8FAFC] dark:bg-[#051238] transition-colors">
       <aside className="hidden lg:block w-64 shrink-0">
         <div className="sticky top-0 h-screen">
           <SidebarContent
@@ -144,26 +144,27 @@ export default function DashboardLayout({
       )}
 
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-30 h-16 bg-white/90 backdrop-blur-md border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 h-16 bg-white/90 dark:bg-[#0A193F]/90 backdrop-blur-md border-b border-slate-200 dark:border-[#1E3A8A]/50 px-4 sm:px-6 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 cursor-pointer"
+              className="lg:hidden p-2 rounded-xl text-slate-600 dark:text-blue-100 hover:bg-slate-100 dark:hover:bg-white/10 cursor-pointer"
               aria-label="Open menu"
             >
               <Menu className="w-5 h-5" />
             </button>
-            <h1 className="text-lg sm:text-xl font-bold text-[#051238] truncate">
+            <h1 className="text-lg sm:text-xl font-bold text-[#051238] dark:text-white truncate">
               {title}
             </h1>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
+            <ThemeToggle />
             <button
               type="button"
               onClick={() => setNotifOpen(true)}
-              className="relative p-2 rounded-xl text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+              className="relative p-2 rounded-xl text-slate-600 dark:text-blue-100 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer"
               aria-label="Notifications"
             >
               <Bell className="w-5 h-5" />

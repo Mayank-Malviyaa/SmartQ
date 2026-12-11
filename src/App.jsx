@@ -1,6 +1,7 @@
 import { BrowserRouter, useLocation } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
 import { NotificationProvider } from './context/NotificationContext'
+import { ThemeProvider } from './context/ThemeContext'
 import { ToastContainer } from './components/ui/NotificationDrawer'
 import SmartQAssistant from './components/chatbot/SmartQAssistant'
 import AppRoutes from './routes/AppRoutes'
@@ -18,13 +19,15 @@ function AssistantVisibilityGate() {
 function App() {
   return (
     <BrowserRouter>
-      <AuthProvider>
-        <NotificationProvider>
-          <AppRoutes />
-          <ToastContainer />
-          <AssistantVisibilityGate />
-        </NotificationProvider>
-      </AuthProvider>
+      <ThemeProvider>
+        <AuthProvider>
+          <NotificationProvider>
+            <AppRoutes />
+            <ToastContainer />
+            <AssistantVisibilityGate />
+          </NotificationProvider>
+        </AuthProvider>
+      </ThemeProvider>
     </BrowserRouter>
   )
 }
