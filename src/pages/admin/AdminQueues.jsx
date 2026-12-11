@@ -208,15 +208,21 @@ export default function AdminQueues({
                 className="px-6 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
               >
                 <div>
-                  <div className="flex items-center gap-2.5">
-                    <span className="font-bold text-slate-900">
+                  <div className="flex items-center gap-2.5 flex-wrap">
+                    <span className="font-bold text-[#0F172A]">
                       {q.serviceName}
                     </span>
                     <Badge status={q.status} />
+                    {q.createdByRole === 'staff' && (
+                      <Badge status="staff">
+                        Staff: {q.createdByName || 'Staff'}
+                      </Badge>
+                    )}
                   </div>
-                  <p className="text-xs text-slate-500 mt-1">
+                  <p className="text-xs text-[#64748B] mt-1">
                     {q.departmentName} • {q.counterName} • Date: {q.dateKey} •
                     Last Token: {q.lastTokenNumber || 0} (Prefix {q.prefix})
+                    {q.schedule ? ` • Schedule: ${q.schedule}` : ''}
                   </p>
                 </div>
 

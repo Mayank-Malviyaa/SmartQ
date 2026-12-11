@@ -1,4 +1,5 @@
-import { QrCode, Clock, ShieldCheck, CheckCircle2 } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { QrCode, Clock, ShieldCheck, CheckCircle2, Ticket } from 'lucide-react'
 
 const FEATURES = [
   {
@@ -20,84 +21,122 @@ const FEATURES = [
 
 export default function AuthLayout({ title, subtitle, children }) {
   return (
-    <div className="min-h-screen flex bg-[#F8FAFC]">
+    <div className="min-h-screen flex bg-[#F8FAFC] relative overflow-hidden">
       {/* Left Brand Panel (Desktop) */}
-      <div className="hidden lg:flex lg:w-5/12 xl:w-1/2 bg-gradient-to-br from-[#101F46] via-[#152B62] to-[#1E40AF] text-white p-12 flex-col justify-between relative overflow-hidden">
-        <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-sky-400/10 blur-2xl" />
-        <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-blue-400/10 blur-2xl" />
+      <div className="hidden lg:flex lg:w-5/12 xl:w-[46%] bg-gradient-to-br from-[#051238] via-[#0A2875] to-[#1346D9] text-white p-10 xl:p-12 flex-col justify-between relative overflow-hidden">
+        {/* Soft Animated Gradient Orbs */}
+        <div className="sq-animate-glow pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#1A82F5]/30 blur-3xl" />
+        <div className="sq-animate-glow pointer-events-none absolute bottom-10 -left-24 w-80 h-80 rounded-full bg-[#6BB3FA]/20 blur-3xl" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(107,179,250,0.14),transparent_55%)]" />
 
         <div className="relative z-10">
-          <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center font-bold text-lg">
+          {/* Logo & Tagline */}
+          <Link to="/" className="inline-flex items-center gap-3 group">
+            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#1A82F5] to-[#6BB3FA] border border-white/25 flex items-center justify-center font-bold text-base shadow-md">
               SQ
             </div>
             <div>
-              <span className="text-xl font-bold tracking-tight block">
+              <span className="text-xl font-bold tracking-tight block leading-none">
                 SmartQ Campus
               </span>
-              <span className="text-xs text-sky-200">
-                Digital Queue & Verification System
+              <span className="text-xs text-[#6BB3FA]">
+                Less Waiting. More Doing.
               </span>
             </div>
-          </div>
+          </Link>
 
-          <div className="mt-14 max-w-md">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-400/15 border border-sky-300/25 text-sky-200 text-xs font-medium mb-4">
+          {/* Headline */}
+          <div className="mt-10 max-w-md sq-animate-fade-up">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-[#6BB3FA]/30 text-[#6BB3FA] text-xs font-semibold mb-4">
               <CheckCircle2 className="w-3.5 h-3.5" />
               Zero-Crowd Campus Administration
             </span>
-            <h1 className="text-3xl xl:text-4xl font-extrabold leading-tight">
+            <h1 className="text-3xl xl:text-4xl font-extrabold leading-tight tracking-tight">
               Skip the physical line. Verify faster.
             </h1>
-            <p className="mt-4 text-sky-100/85 text-sm leading-relaxed">
+            <p className="mt-3 text-blue-100/85 text-sm leading-relaxed">
               Manage examination forms, scholarships, document submissions, and
               administrative approvals with live digital tokens.
             </p>
           </div>
 
-          <div className="mt-10 space-y-5 max-w-md">
+          {/* 3 Key Features */}
+          <div className="mt-8 space-y-4 max-w-md">
             {FEATURES.map(({ icon: Icon, title: featTitle, desc }) => (
-              <div key={featTitle} className="flex items-start gap-3.5">
-                <div className="w-9 h-9 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center shrink-0 mt-0.5">
-                  <Icon className="w-4 h-4 text-sky-300" />
+              <div
+                key={featTitle}
+                className="flex items-start gap-3.5 rounded-2xl bg-white/5 border border-white/10 p-3.5 backdrop-blur-xs"
+              >
+                <div className="w-9 h-9 rounded-xl bg-[#1A82F5]/25 border border-[#6BB3FA]/30 flex items-center justify-center shrink-0 mt-0.5">
+                  <Icon className="w-4 h-4 text-[#6BB3FA]" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-white">{featTitle}</h3>
-                  <p className="text-xs text-sky-200/80 mt-0.5 leading-relaxed">
+                  <h3 className="text-sm font-semibold text-white">
+                    {featTitle}
+                  </h3>
+                  <p className="text-xs text-blue-100/75 mt-0.5 leading-relaxed">
                     {desc}
                   </p>
                 </div>
               </div>
             ))}
           </div>
+
+          {/* Original Campus Queue Visual Composition */}
+          <div className="mt-8 max-w-md rounded-2xl bg-white/10 border border-white/15 p-4 backdrop-blur-sm flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#6BB3FA] to-[#1A82F5] text-[#051238] flex items-center justify-center shrink-0">
+                <Ticket className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-[11px] uppercase tracking-wider text-[#6BB3FA] font-semibold">
+                  Sample Queue Pass
+                </p>
+                <p className="text-sm font-bold text-white">
+                  Token A052 • Est. 25m
+                </p>
+              </div>
+            </div>
+            <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-400/20 text-emerald-200 border border-emerald-300/30">
+              Live Sync
+            </span>
+          </div>
         </div>
 
-        <p className="relative z-10 text-xs text-sky-200/70">
-          SmartQ Campus • Final-Year B.Tech Project
+        <p className="relative z-10 text-xs text-blue-200/65 pt-6">
+          SmartQ Campus • Digital Queue & Verification Platform
         </p>
       </div>
 
       {/* Right Form Panel */}
-      <div className="flex-1 flex flex-col justify-center py-10 px-4 sm:px-8 lg:px-12">
-        <div className="w-full max-w-md mx-auto">
+      <div className="flex-1 flex flex-col justify-center py-8 px-4 sm:px-8 lg:px-12 relative bg-gradient-to-br from-[#F8FAFC] via-[#EFF6FF]/60 to-[#F8FAFC]">
+        <div className="pointer-events-none absolute top-12 right-12 w-64 h-64 rounded-full bg-[#6BB3FA]/15 blur-3xl" />
+
+        <div className="w-full max-w-md mx-auto relative z-10 sq-animate-fade-up">
           {/* Mobile Brand Header */}
-          <div className="flex items-center gap-2.5 mb-8 lg:hidden">
-            <div className="w-9 h-9 rounded-xl bg-[#101F46] text-white flex items-center justify-center font-bold text-sm">
+          <Link
+            to="/"
+            className="flex items-center gap-2.5 mb-6 lg:hidden"
+          >
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0A2875] to-[#1A82F5] text-white flex items-center justify-center font-bold text-sm shadow-xs">
               SQ
             </div>
             <div>
-              <span className="text-lg font-bold text-[#0F172A] block leading-none">
+              <span className="text-lg font-bold text-[#051238] block leading-none">
                 SmartQ Campus
               </span>
               <span className="text-xs text-[#64748B]">
-                Digital Queue System
+                Less Waiting. More Doing.
               </span>
             </div>
-          </div>
+          </Link>
 
-          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-7 sm:p-8">
+          {/* Subtle Glassmorphism Card */}
+          <div className="bg-white/90 backdrop-blur-md rounded-2xl border border-[#E2E8F0] shadow-xl shadow-[#051238]/5 p-7 sm:p-8">
             <div className="mb-6">
-              <h2 className="text-2xl font-bold text-[#101F46]">{title}</h2>
+              <h2 className="text-2xl font-extrabold text-[#051238] tracking-tight">
+                {title}
+              </h2>
               {subtitle && (
                 <p className="mt-1.5 text-sm text-[#64748B]">{subtitle}</p>
               )}

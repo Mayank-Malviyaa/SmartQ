@@ -162,26 +162,26 @@ export default function StudentDashboard() {
               {errorMsg && <Alert type="error">{errorMsg}</Alert>}
 
               {/* Welcome & Student Info Banner */}
-              <Card className="bg-gradient-to-r from-blue-950 to-blue-900 text-white border-0">
+              <Card className="bg-gradient-to-r from-[#051238] via-[#0A2875] to-[#1346D9] text-white border-0">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#6BB3FA]">
                       Welcome Back
                     </p>
                     <h2 className="text-2xl font-extrabold mt-1">
                       {userProfile?.fullName || 'Student'}
                     </h2>
-                    <div className="flex flex-wrap items-center gap-4 mt-3 text-xs text-sky-100/90">
+                    <div className="flex flex-wrap items-center gap-4 mt-3 text-xs text-blue-100/90">
                       <span className="inline-flex items-center gap-1.5">
-                        <Hash className="w-3.5 h-3.5 text-sky-300" />
+                        <Hash className="w-3.5 h-3.5 text-[#6BB3FA]" />
                         Roll No: <strong>{userProfile?.rollNumber || '—'}</strong>
                       </span>
                       <span className="inline-flex items-center gap-1.5">
-                        <Building2 className="w-3.5 h-3.5 text-sky-300" />
+                        <Building2 className="w-3.5 h-3.5 text-[#6BB3FA]" />
                         {userProfile?.department || '—'}
                       </span>
                       <span className="inline-flex items-center gap-1.5">
-                        <GraduationCap className="w-3.5 h-3.5 text-sky-300" />
+                        <GraduationCap className="w-3.5 h-3.5 text-[#6BB3FA]" />
                         Student Portal
                       </span>
                     </div>
@@ -192,7 +192,7 @@ export default function StudentDashboard() {
                       variant="secondary"
                       size="lg"
                       onClick={() => setJoinOpen(true)}
-                      className="bg-white text-blue-950 hover:bg-sky-50 border-0"
+                      className="bg-white text-[#051238] hover:bg-[#EFF6FF] border-0"
                     >
                       <PlusCircle className="w-5 h-5" />
                       JOIN QUEUE

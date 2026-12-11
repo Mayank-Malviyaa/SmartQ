@@ -11,10 +11,12 @@ import {
   Monitor,
   Clock,
   ShieldAlert,
+  ListPlus,
 } from 'lucide-react'
 import DashboardLayout from '../../layouts/DashboardLayout'
 import { Alert, Badge, Button, Card, EmptyState } from '../../components/ui'
 import GivePriorityModal from '../../components/staff/GivePriorityModal'
+import CreateStaffQueueModal from '../../components/staff/CreateStaffQueueModal'
 import { useAuth } from '../../context/AuthContext'
 import { subscribeToCampusSettings } from '../../services/queueService'
 import {
@@ -41,6 +43,7 @@ export default function StaffDashboard() {
   const [tokens, setTokens] = useState([])
   const [campusSettings, setCampusSettings] = useState({ priorityEnabled: true })
   const [priorityModalOpen, setPriorityModalOpen] = useState(false)
+  const [createQueueOpen, setCreateQueueOpen] = useState(false)
   const [actionLoading, setActionLoading] = useState('')
   const [feedback, setFeedback] = useState({ type: '', text: '' })
 
@@ -161,36 +164,47 @@ export default function StaffDashboard() {
           element={
             <div className="space-y-6">
               {/* Staff Assignment Banner */}
-              <Card className="bg-gradient-to-r from-blue-950 to-blue-900 text-white border-0">
+              <Card className="bg-gradient-to-r from-[#051238] via-[#0A2875] to-[#1346D9] text-white border-0">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#6BB3FA]">
                       Verification Staff Console
                     </p>
                     <h2 className="text-2xl font-extrabold mt-1">
                       {userProfile?.fullName || 'Staff Member'}
                     </h2>
-                    <div className="flex flex-wrap items-center gap-4 mt-2.5 text-xs text-sky-100/90">
+                    <div className="flex flex-wrap items-center gap-4 mt-2.5 text-xs text-blue-100/90">
                       <span className="inline-flex items-center gap-1.5">
-                        <Building2 className="w-3.5 h-3.5 text-sky-300" />
+                        <Building2 className="w-3.5 h-3.5 text-[#6BB3FA]" />
                         {userProfile?.assignedDepartmentName || 'Department'}
                       </span>
                       <span className="inline-flex items-center gap-1.5">
-                        <Monitor className="w-3.5 h-3.5 text-sky-300" />
+                        <Monitor className="w-3.5 h-3.5 text-[#6BB3FA]" />
                         {userProfile?.assignedCounterName || 'Assigned Counter'}
                       </span>
                     </div>
                   </div>
-                  {activeQueue && (
-                    <div className="bg-white/10 border border-white/15 rounded-xl px-4 py-2.5 text-right">
-                      <span className="text-[11px] text-sky-200 block">
-                        Active Queue Status
-                      </span>
-                      <div className="mt-1">
-                        <Badge status={activeQueue.status} />
+                  <div className="flex flex-wrap items-center gap-3">
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => setCreateQueueOpen(true)}
+                      className="bg-white text-[#051238] hover:bg-[#EFF6FF] border-0"
+                    >
+                      <ListPlus className="w-4 h-4" />
+                      Create Queue
+                    </Button>
+                    {activeQueue && (
+                      <div className="bg-white/10 border border-white/15 rounded-xl px-4 py-2 text-right">
+                        <span className="text-[11px] text-[#6BB3FA] block">
+                          Active Queue Status
+                        </span>
+                        <div className="mt-0.5">
+                          <Badge status={activeQueue.status} />
+                        </div>
                       </div>
-                    </div>
-                  )}
+                    )}
+                  </div>
                 </div>
               </Card>
 
@@ -489,6 +503,18 @@ export default function StaffDashboard() {
         onClose={() => setPriorityModalOpen(false)}
         waitingTokens={waitingTokens}
         onConfirmPriority={handleConfirmPriority}
+      />
+
+      <CreateStaffQueueModal
+        isOpen={createQueueOpen}
+        onClose={() => setCreateQueueOpen(false)}
+        staffProfile={userProfile}
+        onCreated={(created) =>
+          setFeedback({
+            type: 'success',
+            text: `Queue "${created.serviceName}" created and opened for your counter.`,
+          })
+        }
       />
     </DashboardLayout>
   )

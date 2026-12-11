@@ -166,11 +166,11 @@ export default function RegisterPage() {
         </Button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-slate-600">
+      <p className="mt-6 text-center text-sm text-[#64748B]">
         Already registered?{' '}
         <Link
           to="/login"
-          className="font-semibold text-blue-800 hover:text-blue-950"
+          className="font-semibold text-[#1346D9] hover:text-[#0A2875]"
         >
           Sign In
         </Link>

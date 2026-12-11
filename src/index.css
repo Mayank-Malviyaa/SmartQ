@@ -12,20 +12,20 @@
   --color-base-300: #e2e8f0;
   --color-base-content: #0f172a;
 
-  --color-primary: #2563eb;
+  --color-primary: #1a82f5;
   --color-primary-content: #ffffff;
 
-  --color-secondary: #101f46;
+  --color-secondary: #0a2875;
   --color-secondary-content: #ffffff;
 
   --color-accent: #eff6ff;
-  --color-accent-content: #101f46;
+  --color-accent-content: #051238;
 
-  --color-neutral: #101f46;
+  --color-neutral: #051238;
   --color-neutral-content: #f8fafc;
 
-  --color-info: #2563eb;
-  --color-info-content: #ffffff;
+  --color-info: #6bb3fa;
+  --color-info-content: #051238;
 
   --color-success: #059669;
   --color-success-content: #ffffff;
@@ -42,13 +42,60 @@
 }
 
 :root {
-  --sq-navy: #101f46;
-  --sq-royal: #2563eb;
-  --sq-light: #eff6ff;
-  --sq-white: #ffffff;
+  --sq-sky: #6bb3fa;
+  --sq-dodger: #1a82f5;
+  --sq-cobalt: #1346d9;
+  --sq-navy: #0a2875;
+  --sq-midnight: #051238;
   --sq-bg: #f8fafc;
+  --sq-white: #ffffff;
+  --sq-light: #eff6ff;
   --sq-text: #0f172a;
   --sq-muted: #64748b;
+  --sq-border: #e2e8f0;
+}
+
+@keyframes sqFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes sqFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sqGlowShift {
+  0%, 100% {
+    transform: scale(1) translate(0px, 0px);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.08) translate(10px, -10px);
+    opacity: 0.65;
+  }
+}
+
+.sq-animate-float {
+  animation: sqFloat 5.5s ease-in-out infinite;
+}
+
+.sq-animate-fade-up {
+  animation: sqFadeUp 0.55s ease-out both;
+}
+
+.sq-animate-glow {
+  animation: sqGlowShift 8s ease-in-out infinite;
 }
 
 @layer base {
@@ -69,6 +116,11 @@
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
+    }
+    .sq-animate-float,
+    .sq-animate-fade-up,
+    .sq-animate-glow {
+      animation: none !important;
     }
     *, *::before, *::after {
       animation-duration: 0.01ms !important;

@@ -15,17 +15,17 @@ function SidebarContent({
   onLogout,
 }) {
   return (
-    <div className="flex flex-col h-full bg-[#101F46] text-white">
+    <div className="flex flex-col h-full bg-gradient-to-b from-[#051238] via-[#0A2875] to-[#051238] text-white">
       <div className="flex items-center justify-between px-5 h-16 border-b border-white/10">
         <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-[#2563EB]/25 border border-blue-400/35 flex items-center justify-center font-bold text-sm text-[#EFF6FF]">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#1A82F5] to-[#6BB3FA] text-white flex items-center justify-center font-bold text-sm shadow-xs">
             SQ
           </div>
           <div>
             <span className="font-bold text-base tracking-tight block leading-none">
               SmartQ Campus
             </span>
-            <span className="text-[11px] text-blue-200/80 capitalize">
+            <span className="text-[11px] text-[#6BB3FA] capitalize">
               {role} Portal
             </span>
           </div>
@@ -49,9 +49,9 @@ function SidebarContent({
               end={item.end}
               onClick={onClose}
               className={({ isActive }) =>
-                `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${
                   isActive
-                    ? 'bg-[#2563EB] text-white shadow-xs'
+                    ? 'bg-gradient-to-r from-[#1346D9] to-[#1A82F5] text-white shadow-sm'
                     : 'text-blue-100/80 hover:bg-white/10 hover:text-white'
                 }`
               }
@@ -154,7 +154,7 @@ export default function DashboardLayout({
             >
               <Menu className="w-5 h-5" />
             </button>
-            <h1 className="text-lg sm:text-xl font-bold text-[#101F46] truncate">
+            <h1 className="text-lg sm:text-xl font-bold text-[#051238] truncate">
               {title}
             </h1>
           </div>

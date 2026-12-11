@@ -2,13 +2,13 @@ import { Loader2 } from 'lucide-react'
 
 const VARIANTS = {
   primary:
-    'bg-[#2563EB] text-white hover:bg-[#1D4ED8] focus-visible:ring-[#2563EB] shadow-xs',
+    'bg-gradient-to-r from-[#1346D9] to-[#1A82F5] text-white hover:from-[#0A2875] hover:to-[#1346D9] hover:-translate-y-0.5 focus-visible:ring-[#1A82F5] shadow-sm shadow-[#1346D9]/20',
   navy:
-    'bg-[#101F46] text-white hover:bg-[#1A2F63] focus-visible:ring-[#101F46] shadow-xs',
+    'bg-gradient-to-r from-[#051238] to-[#0A2875] text-white hover:from-[#0A2875] hover:to-[#1346D9] hover:-translate-y-0.5 focus-visible:ring-[#0A2875] shadow-sm',
   secondary:
-    'bg-[#EFF6FF] text-[#101F46] border border-blue-200 hover:bg-blue-100 focus-visible:ring-[#2563EB]',
+    'bg-[#EFF6FF] text-[#0A2875] border border-[#6BB3FA]/45 hover:bg-blue-100/80 focus-visible:ring-[#1A82F5]',
   outline:
-    'bg-white text-[#0F172A] border border-slate-300 hover:bg-slate-50 focus-visible:ring-[#2563EB]',
+    'bg-white text-[#0F172A] border border-[#E2E8F0] hover:border-[#6BB3FA] hover:bg-[#EFF6FF]/40 focus-visible:ring-[#1A82F5]',
   danger:
     'bg-rose-600 text-white hover:bg-rose-700 focus-visible:ring-rose-500 shadow-xs',
   success:
@@ -38,7 +38,7 @@ export default function Button({
     <button
       type={type}
       disabled={disabled || loading}
-      className={`inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-55 disabled:cursor-not-allowed cursor-pointer ${VARIANTS[variant] || VARIANTS.primary} ${SIZES[size] || SIZES.md} ${fullWidth ? 'w-full' : ''} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-55 disabled:cursor-not-allowed disabled:hover:translate-y-0 cursor-pointer ${VARIANTS[variant] || VARIANTS.primary} ${SIZES[size] || SIZES.md} ${fullWidth ? 'w-full' : ''} ${className}`}
       {...props}
     >
       {loading && <Loader2 className="w-4 h-4 animate-spin" />}

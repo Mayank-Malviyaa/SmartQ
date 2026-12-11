@@ -10,4 +10,5 @@ export const COLLECTIONS = {
   DAILY_STATISTICS: 'dailyStatistics',
   SETTINGS: 'settings',
   PRIORITY_AUDIT_LOGS: 'priorityAuditLogs',
+  QUEUE_AUDIT_LOGS: 'queueAuditLogs',
 }

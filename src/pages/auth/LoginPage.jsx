@@ -110,7 +110,7 @@ export default function LoginPage() {
         <div className="flex items-center justify-end">
           <Link
             to="/forgot-password"
-            className="text-xs font-semibold text-blue-800 hover:text-blue-950"
+            className="text-xs font-semibold text-[#1346D9] hover:text-[#0A2875]"
           >
             Forgot your password?
           </Link>
@@ -122,11 +122,11 @@ export default function LoginPage() {
         </Button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-slate-600">
+      <p className="mt-6 text-center text-sm text-[#64748B]">
         New student on campus?{' '}
         <Link
           to="/register"
-          className="font-semibold text-blue-800 hover:text-blue-950"
+          className="font-semibold text-[#1346D9] hover:text-[#0A2875]"
         >
           Create Student Account
         </Link>

@@ -292,6 +292,10 @@ export async function createQueue({
   serviceName,
   prefix,
   avgServiceTimeMinutes,
+  description = '',
+  schedule = '',
+  createdBy = '',
+  createdByName = 'Admin',
 }) {
   ensureDb()
   const today = getTodayDateKey()
@@ -303,6 +307,12 @@ export async function createQueue({
     serviceName: serviceName.trim(),
     prefix: (prefix || 'A').trim().toUpperCase(),
     avgServiceTimeMinutes: Number(avgServiceTimeMinutes) || 2.5,
+    description: (description || '').trim(),
+    schedule: (schedule || '').trim(),
+    organizationId: 'campus-default',
+    createdBy,
+    createdByName,
+    createdByRole: 'admin',
     dateKey: today,
     status: 'open',
     lastTokenNumber: 0,

@@ -11,7 +11,7 @@ export default function PageHeader({
     >
       <div>
         <div className="flex items-center gap-2.5 flex-wrap">
-          <h2 className="text-xl sm:text-2xl font-extrabold text-[#101F46] tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-[#051238] tracking-tight">
             {title}
           </h2>
           {badge}

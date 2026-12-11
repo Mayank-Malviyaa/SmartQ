@@ -82,11 +82,22 @@ service cloud.firestore {
     }
 
     // Queues: readable by signed-in users;
-    // Students/Staff can increment token counters via transactions when joining/serving;
-    // Admin can manage queue status and resets.
+    // Admins can create/delete any queue;
+    // Authorized Staff can create queues ONLY for their own assigned department, counter, and organization.
     match /queues/{queueId} {
       allow read: if isSignedIn();
-      allow create, delete: if isAdmin();
+      allow create: if isAdmin() || (
+        isStaff() &&
+        request.resource.data.counterId == getUserData().assignedCounterId &&
+        request.resource.data.departmentId == getUserData().assignedDepartmentId &&
+        request.resource.data.createdBy == request.auth.uid &&
+        request.resource.data.status == 'open' &&
+        request.resource.data.lastTokenNumber == 0 &&
+        request.resource.data.serviceName is string &&
+        request.resource.data.serviceName.size() > 0 &&
+        (!('organizationId' in getUserData()) || request.resource.data.organizationId == getUserData().organizationId)
+      );
+      allow delete: if isAdmin();
       allow update: if isAdmin()
         || isStaffForCounter(resource.data.counterId)
         || (
@@ -148,6 +159,13 @@ service cloud.firestore {
     match /priorityAuditLogs/{logId} {
       allow read: if isAdmin() || isStaff();
       allow create: if isAdmin() || (isStaff() && request.resource.data.staffId == request.auth.uid);
+      allow update, delete: if false;
+    }
+
+    // Immutable queue creation audit logs
+    match /queueAuditLogs/{logId} {
+      allow read: if isAdmin() || isStaff();
+      allow create: if isAdmin() || (isStaff() && request.resource.data.createdBy == request.auth.uid);
       allow update, delete: if false;
     }
   }

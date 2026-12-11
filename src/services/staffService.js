@@ -1,12 +1,14 @@
 import {
   collection,
   doc,
+  getDocs,
   increment,
   onSnapshot,
   query,
   runTransaction,
   serverTimestamp,
   where,
+  writeBatch,
 } from 'firebase/firestore'
 import { db, isFirebaseConfigured } from '../firebase/config'
 import { COLLECTIONS } from '../firebase/collections'
@@ -407,4 +409,103 @@ export async function grantTokenPriorityTransaction({
 
     return token
   })
+}
+
+/**
+ * Allows an authorized, active staff member to create a queue
+ * strictly within their assigned department, counter, and organization.
+ */
+export async function createStaffQueue({
+  serviceName,
+  prefix,
+  avgServiceTimeMinutes,
+  description,
+  schedule,
+  staffProfile,
+}) {
+  ensureDb()
+
+  if (!staffProfile || staffProfile.role !== 'staff' || staffProfile.isActive === false) {
+    throw new Error('Only active staff members can create counter queues.')
+  }
+
+  if (!staffProfile.assignedDepartmentId || !staffProfile.assignedCounterId) {
+    throw new Error(
+      'You must be assigned to a department and counter before creating a queue.'
+    )
+  }
+
+  const cleanName = (serviceName || '').trim()
+  if (cleanName.length < 2) {
+    throw new Error('Queue / service name must be at least 2 characters.')
+  }
+
+  const today = getTodayDateKey()
+  const existingSnap = await getDocs(
+    query(
+      collection(db, COLLECTIONS.QUEUES),
+      where('counterId', '==', staffProfile.assignedCounterId),
+      where('dateKey', '==', today)
+    )
+  )
+
+  const duplicate = existingSnap.docs.some((d) => {
+    const data = d.data()
+    return (
+      data.status !== 'closed' &&
+      (data.serviceName || '').trim().toLowerCase() === cleanName.toLowerCase()
+    )
+  })
+  if (duplicate) {
+    throw new Error(
+      `An active queue named "${cleanName}" already exists for your counter today.`
+    )
+  }
+
+  const orgId = staffProfile.organizationId || 'campus-default'
+  const queueRef = doc(collection(db, COLLECTIONS.QUEUES))
+  const auditRef = doc(collection(db, COLLECTIONS.QUEUE_AUDIT_LOGS))
+
+  const queuePayload = {
+    departmentId: staffProfile.assignedDepartmentId,
+    departmentName: staffProfile.assignedDepartmentName || 'Department',
+    counterId: staffProfile.assignedCounterId,
+    counterName: staffProfile.assignedCounterName || 'Assigned Counter',
+    serviceName: cleanName,
+    prefix: (prefix || 'A').trim().toUpperCase().slice(0, 2) || 'A',
+    avgServiceTimeMinutes: Number(avgServiceTimeMinutes) > 0 ? Number(avgServiceTimeMinutes) : 2.5,
+    description: (description || '').trim(),
+    schedule: (schedule || '').trim(),
+    organizationId: orgId,
+    createdBy: staffProfile.uid,
+    createdByName: staffProfile.fullName || 'Staff',
+    createdByRole: 'staff',
+    dateKey: today,
+    status: 'open',
+    lastTokenNumber: 0,
+    currentTokenNumber: null,
+    currentTokenId: null,
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  }
+
+  const batch = writeBatch(db)
+  batch.set(queueRef, queuePayload)
+  batch.set(auditRef, {
+    action: 'create_queue',
+    queueId: queueRef.id,
+    serviceName: cleanName,
+    departmentId: queuePayload.departmentId,
+    departmentName: queuePayload.departmentName,
+    counterId: queuePayload.counterId,
+    counterName: queuePayload.counterName,
+    organizationId: orgId,
+    createdBy: staffProfile.uid,
+    createdByName: staffProfile.fullName || 'Staff',
+    createdByRole: 'staff',
+    createdAt: serverTimestamp(),
+  })
+
+  await batch.commit()
+  return { id: queueRef.id, ...queuePayload }
 }

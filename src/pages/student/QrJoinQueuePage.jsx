@@ -77,13 +77,13 @@ export default function QrJoinQueuePage() {
       ]}
     >
       <div className="max-w-2xl mx-auto space-y-6">
-        <Card className="bg-gradient-to-r from-blue-950 to-blue-900 text-white border-0">
+        <Card className="bg-gradient-to-r from-[#051238] via-[#0A2875] to-[#1346D9] text-white border-0">
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center">
-              <QrCode className="w-6 h-6 text-sky-200" />
+              <QrCode className="w-6 h-6 text-[#6BB3FA]" />
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#6BB3FA]">
                 QR Code Verified
               </p>
               <h2 className="text-xl font-extrabold">

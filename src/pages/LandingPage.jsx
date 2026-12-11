@@ -221,11 +221,11 @@ export default function LandingPage() {
       <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <a href="#home" className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-[#101F46] text-white flex items-center justify-center font-bold text-sm shadow-xs">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0A2875] to-[#1A82F5] text-white flex items-center justify-center font-bold text-sm shadow-xs">
               SQ
             </div>
             <div>
-              <span className="font-extrabold text-lg text-[#101F46] tracking-tight block leading-none">
+              <span className="font-extrabold text-lg text-[#051238] tracking-tight block leading-none">
                 SmartQ Campus
               </span>
               <span className="text-[10px] font-medium text-[#64748B]">
@@ -234,12 +234,12 @@ export default function LandingPage() {
             </div>
           </a>
 
-          <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
+          <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#64748B]">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="hover:text-blue-900 transition-colors"
+                className="hover:text-[#1346D9] transition-colors"
               >
                 {link.label}
               </a>
@@ -329,20 +329,23 @@ export default function LandingPage() {
       {/* 2. Hero Section */}
       <section
         id="home"
-        className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-sky-50/40 to-white pt-14 pb-20 lg:pt-20 lg:pb-28"
+        className="relative overflow-hidden bg-gradient-to-b from-[#EFF6FF]/75 via-[#F8FAFC] to-white pt-14 pb-20 lg:pt-20 lg:pb-28"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6 space-y-6">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-100/80 border border-sky-200 text-blue-900 text-xs font-semibold">
-              <Sparkles className="w-3.5 h-3.5 text-blue-700" />
+        <div className="sq-animate-glow pointer-events-none -top-24 -left-24 absolute w-96 h-96 rounded-full bg-[#6BB3FA]/20 blur-3xl" />
+        <div className="sq-animate-glow pointer-events-none top-20 right-0 absolute w-80 h-80 rounded-full bg-[#1A82F5]/10 blur-3xl" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+          <div className="lg:col-span-6 space-y-6 sq-animate-fade-up">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFF6FF] border border-[#6BB3FA]/50 text-[#0A2875] text-xs font-semibold shadow-2xs">
+              <Sparkles className="w-3.5 h-3.5 text-[#1A82F5]" />
               Your Campus Queue, Simplified
             </span>
 
-            <h1 className="text-4xl sm:text-5xl font-extrabold text-blue-950 tracking-tight leading-[1.12]">
+            <h1 className="text-4xl sm:text-5xl font-extrabold text-[#051238] tracking-tight leading-[1.12]">
               Say Goodbye to Long Queues. Experience Smarter Campus Management.
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+            <p className="text-base sm:text-lg text-[#64748B] leading-relaxed max-w-xl">
               SmartQ Campus transforms traditional college verification queues
               into a simple, transparent and digital experience. Join queues
               online, track your token in real time and spend less time waiting.
@@ -363,58 +366,114 @@ export default function LandingPage() {
             </div>
           </div>
 
-          {/* Hero Visual Composition + Sample Token Card */}
-          <div className="lg:col-span-6">
-            <div className="relative rounded-3xl bg-gradient-to-br from-blue-950 via-blue-900 to-sky-900 p-6 sm:p-8 text-white shadow-2xl border border-blue-800/60">
-              <div className="flex items-center justify-between pb-4 border-b border-white/15">
+          {/* Hero Visual Composition: SaaS Product Showcase (Sample Demonstration) */}
+          <div className="lg:col-span-6 relative">
+            <div className="relative rounded-3xl bg-gradient-to-br from-[#051238] via-[#0A2875] to-[#1346D9] p-6 sm:p-8 text-white shadow-2xl shadow-[#051238]/25 border border-[#6BB3FA]/25 overflow-hidden">
+              <div className="pointer-events-none absolute -top-16 -right-16 w-56 h-56 rounded-full bg-[#6BB3FA]/25 blur-2xl" />
+
+              {/* Showcase Top Bar */}
+              <div className="relative z-10 flex items-center justify-between pb-4 border-b border-white/15">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center font-bold text-xs">
+                  <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#1A82F5] to-[#6BB3FA] flex items-center justify-center font-bold text-xs">
                     SQ
                   </div>
-                  <span className="text-sm font-semibold">
-                    Student Queue Preview
-                  </span>
+                  <div>
+                    <span className="text-sm font-semibold block leading-none">
+                      SmartQ Live Console
+                    </span>
+                    <span className="text-[11px] text-[#6BB3FA]">
+                      Examination Cell • Counter 1
+                    </span>
+                  </div>
                 </div>
-                <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-sky-400/20 text-sky-200 border border-sky-300/30">
-                  Sample UI Demo
+                <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/10 text-[#6BB3FA] border border-[#6BB3FA]/35">
+                  Sample Demonstration
                 </span>
               </div>
 
-              {/* Sample Token Card */}
-              <div className="mt-5 rounded-2xl bg-white text-slate-900 p-5 shadow-lg">
-                <div className="flex items-center justify-between">
+              {/* Sample Student Token Card */}
+              <div className="relative z-10 mt-5 rounded-2xl bg-white text-[#0F172A] p-5 shadow-lg">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
                   <div>
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
                       Current Token
                     </span>
-                    <p className="text-3xl font-extrabold text-blue-950 mt-0.5">
+                    <p className="text-3xl font-extrabold text-[#051238] mt-0.5">
                       A052
                     </p>
                   </div>
-                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
-                    STATUS: WAITING
-                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                      WAITING
+                    </span>
+                    <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#EFF6FF] text-[#1346D9] border border-[#6BB3FA]/40">
+                      Position #11
+                    </span>
+                  </div>
+                </div>
+
+                {/* Animated Queue Progress Visualization */}
+                <div className="mt-4">
+                  <div className="flex justify-between text-[11px] font-medium text-[#64748B] mb-1.5">
+                    <span>Queue Progress (Sample)</span>
+                    <span className="text-[#1346D9] font-semibold">
+                      Now Serving: A041
+                    </span>
+                  </div>
+                  <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
+                    <div className="h-full w-3/4 rounded-full bg-gradient-to-r from-[#1346D9] via-[#1A82F5] to-[#6BB3FA]" />
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-slate-100">
-                  <div className="rounded-xl bg-slate-50 p-3">
-                    <span className="text-[11px] text-slate-500 block">
+                  <div className="rounded-xl bg-[#F8FAFC] p-3">
+                    <span className="text-[11px] text-[#64748B] block">
                       STUDENTS AHEAD
                     </span>
-                    <span className="text-xl font-bold text-slate-900">10</span>
+                    <span className="text-xl font-bold text-[#051238]">10</span>
                   </div>
-                  <div className="rounded-xl bg-sky-50/70 p-3">
-                    <span className="text-[11px] text-slate-500 block">
+                  <div className="rounded-xl bg-[#EFF6FF] p-3">
+                    <span className="text-[11px] text-[#64748B] block">
                       ESTIMATED WAIT
                     </span>
-                    <span className="text-xl font-bold text-blue-900">
+                    <span className="text-xl font-bold text-[#1346D9]">
                       25 MIN
                     </span>
                   </div>
                 </div>
               </div>
 
-              <p className="mt-4 text-[11px] text-sky-200/80 text-center">
+              {/* Status Pipeline Strip + Floating Activity Card */}
+              <div className="relative z-10 mt-4 grid grid-cols-3 gap-2 text-center text-[11px]">
+                <div className="rounded-xl bg-white/10 border border-white/15 py-2 px-2 backdrop-blur-xs">
+                  <span className="text-[#6BB3FA] block font-semibold">
+                    Waiting
+                  </span>
+                  <span className="text-white font-bold">A042 – A052</span>
+                </div>
+                <div className="rounded-xl bg-[#1A82F5]/30 border border-[#6BB3FA]/40 py-2 px-2 backdrop-blur-xs">
+                  <span className="text-[#EFF6FF] block font-semibold">
+                    Called
+                  </span>
+                  <span className="text-white font-bold">A041</span>
+                </div>
+                <div className="rounded-xl bg-emerald-500/20 border border-emerald-300/30 py-2 px-2 backdrop-blur-xs">
+                  <span className="text-emerald-200 block font-semibold">
+                    Completed
+                  </span>
+                  <span className="text-white font-bold">A001 – A040</span>
+                </div>
+              </div>
+
+              {/* Floating Glass Pill */}
+              <div className="sq-animate-float hidden sm:flex items-center gap-2.5 mt-4 rounded-xl bg-white/15 border border-white/25 backdrop-blur-md px-3.5 py-2 text-xs text-white">
+                <QrCode className="w-4 h-4 text-[#6BB3FA] shrink-0" />
+                <span>
+                  QR Check-In → Instant Token → Real-Time Counter Call
+                </span>
+              </div>
+
+              <p className="relative z-10 mt-3 text-[11px] text-blue-200/80 text-center">
                 Sample UI demonstration — sign in to view live Firestore queue
                 data.
               </p>
@@ -581,7 +640,7 @@ export default function LandingPage() {
       </section>
 
       {/* 7. Why Choose SmartQ */}
-      <section className="py-20 bg-[#101F46] text-white">
+      <section className="py-20 bg-gradient-to-br from-[#051238] via-[#0A2875] to-[#1346D9] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5">
             <span className="text-xs font-bold uppercase tracking-wider text-sky-300">
@@ -763,7 +822,7 @@ export default function LandingPage() {
       </section>
 
       {/* 10. Footer */}
-      <footer className="bg-[#101F46] text-blue-100/80 py-12 border-t border-blue-900">
+      <footer className="bg-[#051238] text-blue-100/80 py-12 border-t border-[#0A2875]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           <div>
             <div className="flex items-center gap-2.5 text-white">
