@@ -2,6 +2,18 @@
 @plugin "daisyui";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Registered CSS properties for smooth 5-node orbiting mesh gradient */
+@property --sq-m1x { syntax: '<percentage>'; inherits: false; initial-value: 16%; }
+@property --sq-m1y { syntax: '<percentage>'; inherits: false; initial-value: 22%; }
+@property --sq-m2x { syntax: '<percentage>'; inherits: false; initial-value: 82%; }
+@property --sq-m2y { syntax: '<percentage>'; inherits: false; initial-value: 18%; }
+@property --sq-m3x { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
+@property --sq-m3y { syntax: '<percentage>'; inherits: false; initial-value: 78%; }
+@property --sq-m4x { syntax: '<percentage>'; inherits: false; initial-value: 88%; }
+@property --sq-m4y { syntax: '<percentage>'; inherits: false; initial-value: 72%; }
+@property --sq-m5x { syntax: '<percentage>'; inherits: false; initial-value: 30%; }
+@property --sq-m5y { syntax: '<percentage>'; inherits: false; initial-value: 52%; }
+
 @plugin "daisyui/theme" {
   name: "smartq";
   default: true;
@@ -135,6 +147,68 @@
   }
 }
 
+@keyframes sqOrbitMesh {
+  to {
+    --sq-m1x: 34%;
+    --sq-m1y: 56%;
+    --sq-m2x: 62%;
+    --sq-m2y: 34%;
+    --sq-m3x: 28%;
+    --sq-m3y: 62%;
+    --sq-m4x: 66%;
+    --sq-m4y: 86%;
+    --sq-m5x: 56%;
+    --sq-m5y: 24%;
+  }
+}
+
+.sq-mesh-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: scale(1.14);
+  filter: blur(56px) saturate(1.18);
+  background:
+    radial-gradient(44% 52% at var(--sq-m1x) var(--sq-m1y), rgba(107, 179, 250, 0.52), transparent 62%),
+    radial-gradient(46% 44% at var(--sq-m2x) var(--sq-m2y), rgba(26, 130, 245, 0.28), transparent 60%),
+    radial-gradient(52% 50% at var(--sq-m3x) var(--sq-m3y), rgba(19, 70, 217, 0.18), transparent 62%),
+    radial-gradient(40% 44% at var(--sq-m4x) var(--sq-m4y), rgba(147, 197, 253, 0.55), transparent 58%),
+    radial-gradient(44% 46% at var(--sq-m5x) var(--sq-m5y), rgba(219, 234, 254, 0.75), transparent 60%),
+    #f8fafc;
+  animation: sqOrbitMesh 26s cubic-bezier(.45, 0, .55, 1) infinite alternate;
+}
+
+.dark .sq-mesh-light,
+.sq-mesh-dark {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: scale(1.16);
+  filter: blur(54px) saturate(1.25);
+  background:
+    radial-gradient(42% 52% at var(--sq-m1x) var(--sq-m1y), rgba(26, 130, 245, 0.45), transparent 62%),
+    radial-gradient(46% 44% at var(--sq-m2x) var(--sq-m2y), rgba(107, 179, 250, 0.32), transparent 60%),
+    radial-gradient(52% 50% at var(--sq-m3x) var(--sq-m3y), rgba(19, 70, 217, 0.55), transparent 62%),
+    radial-gradient(38% 42% at var(--sq-m4x) var(--sq-m4y), rgba(10, 40, 117, 0.85), transparent 58%),
+    radial-gradient(44% 46% at var(--sq-m5x) var(--sq-m5y), rgba(56, 189, 248, 0.22), transparent 60%),
+    #051238;
+  animation: sqOrbitMesh 26s cubic-bezier(.45, 0, .55, 1) infinite alternate;
+}
+
+.sq-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.dark .sq-grain {
+  opacity: 0.16;
+}
+
 @keyframes sqCaretBlink {
   0%, 49% {
     opacity: 1;
@@ -231,6 +305,8 @@
     .sq-animate-glow,
     .sq-animate-mesh,
     .sq-animate-wave,
+    .sq-mesh-light,
+    .sq-mesh-dark,
     .sq-caret {
       animation: none !important;
     }

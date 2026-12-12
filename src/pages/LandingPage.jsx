@@ -331,14 +331,14 @@ export default function LandingPage() {
         )}
       </header>
 
-      {/* 2. Hero Section (Live Animated Mesh Background + Typewriter + Gradient Highlight) */}
+      {/* 2. Hero Section (5-Node Orbiting Mesh Gradient + Grain + Typewriter) */}
       <section
         id="home"
-        className="relative overflow-hidden bg-gradient-to-br from-[#EFF6FF] via-[#F8FAFC] to-[#DBEAFE]/70 dark:from-[#051238] dark:via-[#0A193F] dark:to-[#0A2875] sq-animate-mesh pt-14 pb-20 lg:pt-20 lg:pb-28"
+        className="relative overflow-hidden bg-[#F8FAFC] dark:bg-[#051238] pt-14 pb-20 lg:pt-20 lg:pb-28"
       >
-        <div className="pointer-events-none absolute inset-0 sq-grid-pattern opacity-65" />
-        <div className="sq-animate-glow pointer-events-none -top-24 -left-24 absolute w-96 h-96 rounded-full bg-[#6BB3FA]/30 blur-3xl" />
-        <div className="sq-animate-glow pointer-events-none top-16 right-0 absolute w-96 h-96 rounded-full bg-[#1A82F5]/20 blur-3xl" />
+        <div className="sq-mesh-light" aria-hidden="true" />
+        <div className="sq-grain" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-0 sq-grid-pattern opacity-45" aria-hidden="true" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
           <div className="lg:col-span-6 space-y-6 sq-animate-fade-up">

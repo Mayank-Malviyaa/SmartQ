@@ -144,10 +144,10 @@ export default function DashboardLayout({
       )}
 
       <div className="flex-1 flex flex-col min-w-0 relative overflow-hidden">
-        {/* Minimal non-distracting dashboard background */}
-        <div className="pointer-events-none absolute inset-0 sq-grid-pattern opacity-35 dark:opacity-25" />
-        <div className="pointer-events-none absolute -top-28 -right-28 w-96 h-96 rounded-full bg-[#6BB3FA]/15 dark:bg-[#1A82F5]/15 blur-3xl" />
-        <div className="pointer-events-none absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-[#EFF6FF] dark:bg-[#1346D9]/10 blur-3xl" />
+        {/* Minimal orbiting mesh + subtle grid background */}
+        <div className="sq-mesh-light opacity-40 dark:opacity-55" aria-hidden="true" />
+        <div className="sq-grain opacity-50" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-0 sq-grid-pattern opacity-30 dark:opacity-25" aria-hidden="true" />
 
         <header className="sticky top-0 z-30 h-16 bg-white/90 dark:bg-[#0A193F]/90 backdrop-blur-md border-b border-slate-200 dark:border-[#1E3A8A]/50 px-4 sm:px-6 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">

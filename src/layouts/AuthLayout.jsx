@@ -28,9 +28,9 @@ export default function AuthLayout({ title, subtitle, children }) {
   return (
     <div className="min-h-screen flex bg-[#F8FAFC] dark:bg-[#051238] relative overflow-hidden transition-colors">
       {/* Left Brand Panel (Desktop) */}
-      <div className="hidden lg:flex lg:w-5/12 xl:w-[46%] bg-gradient-to-br from-[#051238] via-[#0A2875] to-[#1346D9] text-white p-10 xl:p-12 flex-col justify-between relative overflow-hidden">
-        <div className="sq-animate-glow pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#1A82F5]/30 blur-3xl" />
-        <div className="sq-animate-glow pointer-events-none absolute bottom-10 -left-24 w-80 h-80 rounded-full bg-[#6BB3FA]/20 blur-3xl" />
+      <div className="hidden lg:flex lg:w-5/12 xl:w-[46%] bg-[#051238] text-white p-10 xl:p-12 flex-col justify-between relative overflow-hidden">
+        <div className="sq-mesh-dark" aria-hidden="true" />
+        <div className="sq-grain" aria-hidden="true" />
 
         <div className="relative z-10">
           {/* Logo & Tagline */}
@@ -105,9 +105,10 @@ export default function AuthLayout({ title, subtitle, children }) {
       </div>
 
       {/* Right Form Panel */}
-      <div className="flex-1 flex flex-col justify-between py-6 px-4 sm:px-8 lg:px-12 relative bg-gradient-to-br from-[#EFF6FF]/70 via-[#F8FAFC] to-[#DBEAFE]/50 dark:from-[#051238] dark:via-[#0A193F] dark:to-[#0A2875]">
-        <div className="pointer-events-none absolute inset-0 sq-grid-pattern opacity-45" />
-        <div className="pointer-events-none absolute top-16 right-12 w-72 h-72 rounded-full bg-[#6BB3FA]/20 blur-3xl" />
+      <div className="flex-1 flex flex-col justify-between py-6 px-4 sm:px-8 lg:px-12 relative overflow-hidden bg-[#F8FAFC] dark:bg-[#051238]">
+        <div className="sq-mesh-light opacity-75 dark:opacity-100" aria-hidden="true" />
+        <div className="sq-grain" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-0 sq-grid-pattern opacity-35" aria-hidden="true" />
 
         {/* Top Utility Bar */}
         <div className="relative z-10 flex items-center justify-between gap-3 max-w-md w-full mx-auto">
