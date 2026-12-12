@@ -102,13 +102,21 @@ service cloud.firestore {
         || isStaffForCounter(resource.data.counterId)
         || (
           isActiveUser() &&
+          resource.data.status == 'open' &&
           request.resource.data.diff(resource.data).affectedKeys()
-            .hasOnly(['lastTokenNumber', 'updatedAt'])
+            .hasOnly(['lastTokenNumber', 'dateKey', 'updatedAt']) &&
+          request.resource.data.lastTokenNumber is int &&
+          (
+            (request.resource.data.dateKey == resource.data.dateKey &&
+              request.resource.data.lastTokenNumber == resource.data.lastTokenNumber + 1) ||
+            (request.resource.data.dateKey != resource.data.dateKey &&
+              request.resource.data.lastTokenNumber == 1)
+          )
         );
     }
 
     // Tokens:
-    // - Students can read tokens (for live queue display), create their own waiting token,
+    // - Students can read tokens (for live queue display), create their own non-priority waiting token,
     //   and cancel their own waiting token.
     // - Staff can update tokens for their assigned counter.
     // - Admin has full access.
@@ -117,7 +125,9 @@ service cloud.firestore {
 
       allow create: if isActiveUser()
         && request.resource.data.studentId == request.auth.uid
-        && request.resource.data.status == 'waiting';
+        && request.resource.data.status == 'waiting'
+        && (!('priorityLevel' in request.resource.data) || request.resource.data.priorityLevel == 0)
+        && (!('isPriority' in request.resource.data) || request.resource.data.isPriority == false);
 
       allow update: if isAdmin()
         || isStaffForCounter(resource.data.counterId)
@@ -134,18 +144,30 @@ service cloud.firestore {
     }
 
     // Notifications: users can read/update (mark read) their own;
-    // staff/admin/system actions can create notifications.
+    // only staff/admin can notify other users; users can only create self-notifications if needed.
     match /notifications/{notificationId} {
       allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
-      allow create: if isActiveUser();
+      allow create: if isAdmin() || isStaff() || (isActiveUser() && request.resource.data.userId == request.auth.uid);
       allow update: if isSignedIn() && resource.data.userId == request.auth.uid;
       allow delete: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
     }
 
-    // Daily statistics: readable by staff & admin; updated during queue operations
+    // Daily statistics: readable by staff & admin; students may only increment totalTokens by +1 on token creation
     match /dailyStatistics/{dateKey} {
       allow read: if isAdmin() || isStaff();
-      allow create, update: if isActiveUser();
+      allow create: if isAdmin() || isStaff() || (
+        isActiveUser() &&
+        request.resource.data.keys().hasOnly(['dateKey', 'totalTokens', 'updatedAt']) &&
+        request.resource.data.totalTokens == 1
+      );
+      allow update: if isAdmin() || isStaff() || (
+        isActiveUser() &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['dateKey', 'totalTokens', 'updatedAt']) &&
+        (
+          (!('totalTokens' in resource.data) && request.resource.data.totalTokens == 1) ||
+          request.resource.data.totalTokens == resource.data.totalTokens + 1
+        )
+      );
       allow delete: if isAdmin();
     }
 
