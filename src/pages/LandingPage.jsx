@@ -353,7 +353,7 @@ export default function LandingPage() {
                 Goodbye
               </span>{' '}
               to Long Queues. Experience
-              <span className="block">
+              <span className="block mt-2.5 h-11 sm:h-14">
                 <TypewriterText />
               </span>
             </h1>
