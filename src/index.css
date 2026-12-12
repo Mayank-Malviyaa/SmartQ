@@ -144,6 +144,29 @@
   }
 }
 
+@keyframes sqWave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(22deg);
+  }
+  40% {
+    transform: rotate(-14deg);
+  }
+  60% {
+    transform: rotate(20deg);
+  }
+  80% {
+    transform: rotate(-6deg);
+  }
+}
+
+.sq-animate-wave {
+  transform-origin: 75% 75%;
+  animation: sqWave 2.2s ease-in-out infinite;
+}
+
 .sq-animate-float {
   animation: sqFloat 5.5s ease-in-out infinite;
 }
@@ -207,6 +230,7 @@
     .sq-animate-fade-up,
     .sq-animate-glow,
     .sq-animate-mesh,
+    .sq-animate-wave,
     .sq-caret {
       animation: none !important;
     }

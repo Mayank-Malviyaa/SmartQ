@@ -253,74 +253,122 @@ export default function SmartQAssistant() {
         </form>
       </div>
 
-      {/* Floating Launcher Button with Animated AI Mascot Character */}
-      <div className="flex flex-col items-end gap-2">
+      {/* Floating Launcher Button with Large Peeking & Waving AI Bot Character */}
+      <div className="relative flex flex-col items-end">
         {!isOpen && (
-          <div className="sq-animate-float flex items-center gap-2 pointer-events-none select-none">
-            <span className="px-3 py-1 rounded-full bg-white dark:bg-[#0A193F] text-[#051238] dark:text-[#6BB3FA] text-[11px] font-bold shadow-lg border border-[#6BB3FA]/50">
-              Hi! Ask AI
-            </span>
+          <div className="relative flex items-end justify-end pr-3 -mb-3.5 z-0 pointer-events-none select-none">
+            {/* Speech Bubble */}
+            <div className="sq-animate-float mb-6 mr-1 px-3 py-1 rounded-2xl rounded-br-xs bg-white dark:bg-[#0A193F] text-[#051238] dark:text-[#6BB3FA] text-xs font-extrabold shadow-lg border border-[#6BB3FA]/60 whitespace-nowrap">
+              Hi! Ask AI 👋
+            </div>
+
+            {/* Large Peeking Bot SVG popping out from behind the banner */}
+            <svg
+              viewBox="0 0 88 76"
+              className="w-20 h-[68px] drop-shadow-lg sq-animate-float"
+              fill="none"
+              aria-hidden="true"
+            >
+              {/* Waving Left Arm & Hand */}
+              <g className="sq-animate-wave">
+                <path
+                  d="M20 50 C11 43, 8 34, 13 27"
+                  stroke="#6BB3FA"
+                  strokeWidth="6"
+                  strokeLinecap="round"
+                />
+                <circle cx="13" cy="25" r="5.5" fill="#EFF6FF" stroke="#1346D9" strokeWidth="2" />
+              </g>
+
+              {/* Right Arm resting on banner */}
+              <path
+                d="M66 52 C74 53, 78 58, 76 64"
+                stroke="#6BB3FA"
+                strokeWidth="6"
+                strokeLinecap="round"
+              />
+
+              {/* Antenna */}
+              <line
+                x1="44"
+                y1="7"
+                x2="44"
+                y2="17"
+                stroke="#6BB3FA"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+              />
+              <circle cx="44" cy="6" r="4.5" fill="#1A82F5" stroke="#EFF6FF" strokeWidth="2" />
+
+              {/* Bot Head */}
+              <rect
+                x="20"
+                y="17"
+                width="48"
+                height="38"
+                rx="16"
+                fill="url(#sqBotHead)"
+                stroke="#6BB3FA"
+                strokeWidth="2.5"
+              />
+
+              {/* Visor Screen */}
+              <rect
+                x="27"
+                y="25"
+                width="34"
+                height="20"
+                rx="9"
+                fill="#051238"
+              />
+
+              {/* Glowing Eyes & Smile */}
+              <circle cx="37" cy="34" r="3.4" fill="#6BB3FA" />
+              <circle cx="51" cy="34" r="3.4" fill="#6BB3FA" />
+              <circle cx="38" cy="33" r="1.1" fill="#FFFFFF" />
+              <circle cx="52" cy="33" r="1.1" fill="#FFFFFF" />
+              <path
+                d="M39 40.5 C41.5 43, 46.5 43, 49 40.5"
+                stroke="#6BB3FA"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+              />
+
+              {/* Torso peeking behind banner */}
+              <path
+                d="M26 54 H62 L66 74 H22 Z"
+                fill="#0A2875"
+                stroke="#6BB3FA"
+                strokeWidth="2"
+              />
+
+              <defs>
+                <linearGradient id="sqBotHead" x1="20" y1="17" x2="68" y2="55" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#EFF6FF" />
+                  <stop offset="1" stopColor="#DBEAFE" />
+                </linearGradient>
+              </defs>
+            </svg>
           </div>
         )}
 
         <button
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
-          className="group relative ml-auto flex items-center gap-2.5 pl-3 pr-4 py-2.5 rounded-full bg-gradient-to-r from-[#0A2875] via-[#1346D9] to-[#1A82F5] text-white shadow-xl shadow-[#1346D9]/30 hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-150 cursor-pointer border border-[#6BB3FA]/40"
+          className="relative z-10 ml-auto flex items-center gap-2.5 px-5 py-3 rounded-full bg-gradient-to-r from-[#0A2875] via-[#1346D9] to-[#1A82F5] text-white shadow-xl shadow-[#1346D9]/35 hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-150 cursor-pointer border border-[#6BB3FA]/45"
           aria-label="Toggle SmartQ Assistant"
         >
           {isOpen ? (
             <X className="w-5 h-5" />
           ) : (
-            <span className="relative flex items-center justify-center w-8 h-8 rounded-full bg-white/15 border border-[#6BB3FA]/40">
-              {/* Friendly Animated AI Bot Character SVG */}
-              <svg
-                viewBox="0 0 36 36"
-                className="w-6 h-6 sq-animate-float"
-                fill="none"
-                aria-hidden="true"
-              >
-                <line
-                  x1="18"
-                  y1="3"
-                  x2="18"
-                  y2="8"
-                  stroke="#6BB3FA"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                />
-                <circle cx="18" cy="3" r="2.2" fill="#6BB3FA" />
-                <rect
-                  x="7"
-                  y="8"
-                  width="22"
-                  height="18"
-                  rx="7"
-                  fill="#EFF6FF"
-                  stroke="#6BB3FA"
-                  strokeWidth="1.6"
-                />
-                <circle cx="14" cy="16.5" r="2.1" fill="#051238" />
-                <circle cx="22" cy="16.5" r="2.1" fill="#051238" />
-                <path
-                  d="M14 21.2C15.2 22.5 20.8 22.5 22 21.2"
-                  stroke="#1346D9"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M5 15V19M31 15V19"
-                  stroke="#6BB3FA"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-              </svg>
-              <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#0A2875]" />
-            </span>
+            <Bot className="w-5 h-5 text-[#6BB3FA]" />
           )}
-          <span className="text-sm font-semibold hidden sm:inline">
+          <span className="text-sm font-bold">
             {isOpen ? 'Close Assistant' : 'SmartQ Assistant'}
           </span>
+          {!isOpen && (
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#0A2875]" />
+          )}
         </button>
       </div>
     </div>
