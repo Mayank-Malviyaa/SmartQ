@@ -28,7 +28,7 @@ export default function ThemeToggle({ className = '' }) {
 
       {/* Sun: Rises in Light Mode, Sets in Dark Mode */}
       <Sun
-        className={`absolute w-4 h-4 text-amber-500 transition-all duration-500 ease-out ${
+        className={`absolute w-4 h-4 text-amber-500 transition-all duration-300 ease-out ${
           isDark
             ? 'translate-y-6 rotate-90 opacity-0 scale-75'
             : 'translate-y-0 rotate-0 opacity-100 scale-100'
@@ -37,7 +37,7 @@ export default function ThemeToggle({ className = '' }) {
 
       {/* Moon: Sets in Light Mode, Rises in Dark Mode */}
       <Moon
-        className={`absolute w-4 h-4 text-[#6BB3FA] transition-all duration-500 ease-out ${
+        className={`absolute w-4 h-4 text-[#6BB3FA] transition-all duration-300 ease-out ${
           isDark
             ? 'translate-y-0 rotate-0 opacity-100 scale-100'
             : 'translate-y-6 -rotate-45 opacity-0 scale-75'

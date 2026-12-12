@@ -166,16 +166,14 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  transform: scale(1.14);
-  filter: blur(56px) saturate(1.18);
   background:
-    radial-gradient(44% 52% at var(--sq-m1x) var(--sq-m1y), rgba(107, 179, 250, 0.52), transparent 62%),
-    radial-gradient(46% 44% at var(--sq-m2x) var(--sq-m2y), rgba(26, 130, 245, 0.28), transparent 60%),
-    radial-gradient(52% 50% at var(--sq-m3x) var(--sq-m3y), rgba(19, 70, 217, 0.18), transparent 62%),
-    radial-gradient(40% 44% at var(--sq-m4x) var(--sq-m4y), rgba(147, 197, 253, 0.55), transparent 58%),
-    radial-gradient(44% 46% at var(--sq-m5x) var(--sq-m5y), rgba(219, 234, 254, 0.75), transparent 60%),
+    radial-gradient(46% 54% at var(--sq-m1x) var(--sq-m1y), rgba(107, 179, 250, 0.42), transparent 68%),
+    radial-gradient(48% 46% at var(--sq-m2x) var(--sq-m2y), rgba(26, 130, 245, 0.22), transparent 65%),
+    radial-gradient(54% 52% at var(--sq-m3x) var(--sq-m3y), rgba(19, 70, 217, 0.14), transparent 68%),
+    radial-gradient(42% 46% at var(--sq-m4x) var(--sq-m4y), rgba(147, 197, 253, 0.45), transparent 65%),
+    radial-gradient(46% 48% at var(--sq-m5x) var(--sq-m5y), rgba(219, 234, 254, 0.65), transparent 66%),
     #f8fafc;
-  animation: sqOrbitMesh 26s cubic-bezier(.45, 0, .55, 1) infinite alternate;
+  animation: sqOrbitMesh 12s cubic-bezier(.45, 0, .55, 1) infinite alternate;
 }
 
 .dark .sq-mesh-light,
@@ -183,30 +181,28 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  transform: scale(1.16);
-  filter: blur(54px) saturate(1.25);
   background:
-    radial-gradient(42% 52% at var(--sq-m1x) var(--sq-m1y), rgba(26, 130, 245, 0.45), transparent 62%),
-    radial-gradient(46% 44% at var(--sq-m2x) var(--sq-m2y), rgba(107, 179, 250, 0.32), transparent 60%),
-    radial-gradient(52% 50% at var(--sq-m3x) var(--sq-m3y), rgba(19, 70, 217, 0.55), transparent 62%),
-    radial-gradient(38% 42% at var(--sq-m4x) var(--sq-m4y), rgba(10, 40, 117, 0.85), transparent 58%),
-    radial-gradient(44% 46% at var(--sq-m5x) var(--sq-m5y), rgba(56, 189, 248, 0.22), transparent 60%),
+    radial-gradient(44% 54% at var(--sq-m1x) var(--sq-m1y), rgba(26, 130, 245, 0.38), transparent 68%),
+    radial-gradient(48% 46% at var(--sq-m2x) var(--sq-m2y), rgba(107, 179, 250, 0.25), transparent 65%),
+    radial-gradient(54% 52% at var(--sq-m3x) var(--sq-m3y), rgba(19, 70, 217, 0.45), transparent 68%),
+    radial-gradient(40% 44% at var(--sq-m4x) var(--sq-m4y), rgba(10, 40, 117, 0.78), transparent 65%),
+    radial-gradient(46% 48% at var(--sq-m5x) var(--sq-m5y), rgba(56, 189, 248, 0.18), transparent 66%),
     #051238;
-  animation: sqOrbitMesh 26s cubic-bezier(.45, 0, .55, 1) infinite alternate;
+  animation: sqOrbitMesh 12s cubic-bezier(.45, 0, .55, 1) infinite alternate;
 }
 
 .sq-grain {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.08;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
+  opacity: 0.035;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.35) 0.75px, transparent 0.75px);
+  background-size: 16px 16px;
 }
 
 .dark .sq-grain {
-  opacity: 0.16;
+  opacity: 0.07;
+  background-image: radial-gradient(rgba(107, 179, 250, 0.4) 0.75px, transparent 0.75px);
 }
 
 @keyframes sqCaretBlink {
@@ -242,24 +238,24 @@
 }
 
 .sq-animate-float {
-  animation: sqFloat 5.5s ease-in-out infinite;
+  animation: sqFloat 3.8s ease-in-out infinite;
 }
 
 .sq-animate-fade-up {
-  animation: sqFadeUp 0.55s ease-out both;
+  animation: sqFadeUp 0.38s ease-out both;
 }
 
 .sq-animate-glow {
-  animation: sqGlowShift 8s ease-in-out infinite;
+  animation: sqGlowShift 6s ease-in-out infinite;
 }
 
 .sq-animate-mesh {
   background-size: 200% 200%;
-  animation: sqMeshDrift 14s ease infinite;
+  animation: sqMeshDrift 10s ease infinite;
 }
 
 .sq-caret {
-  animation: sqCaretBlink 1s step-end infinite;
+  animation: sqCaretBlink 0.9s step-end infinite;
 }
 
 .sq-grid-pattern {
