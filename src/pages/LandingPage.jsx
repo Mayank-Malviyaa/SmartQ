@@ -347,13 +347,15 @@ export default function LandingPage() {
               Your Campus Queue, Simplified
             </span>
 
-            <h1 className="text-4xl sm:text-5xl font-extrabold text-[#051238] dark:text-white tracking-tight leading-[1.18]">
+            <h1 className="text-4xl sm:text-5xl font-extrabold text-[#051238] dark:text-white tracking-tight leading-[1.16]">
               Say{' '}
               <span className="inline-block px-3 py-0.5 rounded-2xl bg-gradient-to-r from-[#1346D9] to-[#1A82F5] text-white shadow-sm">
                 Goodbye
               </span>{' '}
-              to Long Queues. Experience{' '}
-              <TypewriterText />
+              to Long Queues. Experience
+              <span className="block">
+                <TypewriterText />
+              </span>
             </h1>
 
             <p className="text-base sm:text-lg text-[#64748B] dark:text-blue-100/80 leading-relaxed max-w-xl">
